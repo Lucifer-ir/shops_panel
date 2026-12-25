@@ -1,0 +1,7 @@
+import 'package:flutter/material.dart';
+import '../../shared/widgets.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/utils/formatters.dart';
+
+class FinancePage extends StatelessWidget{const FinancePage({super.key});@override Widget build(BuildContext context)=>PageBody(children:[const PageHeading(title:'مالی و تسویه‌حساب',subtitle:'گزارش فروش، مبالغ در انتظار و تاریخچه تسویه‌ها'),Wrap(spacing:12,runSpacing:12,children:[const MetricCard(title:'فروش ناخالص ماه',value:'۱۸۵,۴۰۰,۰۰۰',icon:Icons.payments_outlined,color:AppTheme.primary),const MetricCard(title:'در انتظار تسویه',value:'۲۴,۸۰۰,۰۰۰',icon:Icons.hourglass_bottom,color:AppTheme.orange),const MetricCard(title:'تسویه‌شده',value:'۱۶۰,۶۰۰,۰۰۰',icon:Icons.check_circle_outline,color:AppTheme.green)]),const SizedBox(height:16),SectionCard(title:'جزئیات آخرین تسویه',child:Column(children:[_row('شناسه تسویه','ST-1405-0921'),_row('مبلغ',moneyLabel(12500000)),_row('وضعیت','در انتظار واریز'),_row('حساب مقصد','•••• •••• •••• ۴۲۱۰'),_row('تاریخ ثبت','۱۴۰۵/۱۰/۰۳')])),const SizedBox(height:16),const SectionCard(title:'گزارش مالی',child:Text('برای نمایش گزارش قطعی، اطلاعات تراکنش‌ها و تسویه‌ها باید از API مالی فروشگاه دریافت شود.',style:TextStyle(color:AppTheme.muted,height:1.8)))]);}
+Widget _row(String a,String b)=>Padding(padding:const EdgeInsets.symmetric(vertical:9),child:Row(children:[Expanded(child:Text(a,style:const TextStyle(color:AppTheme.muted))),Text(b,style:const TextStyle(fontWeight:FontWeight.w700))]));
