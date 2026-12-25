@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
 import '../../shared/widgets.dart';
 import '../../../core/theme/app_theme.dart';
+
 class CustomersPage extends StatelessWidget{const CustomersPage({super.key});@override Widget build(BuildContext context)=>PageBody(children:[const PageHeading(title:'مشتریان',subtitle:'آشنایی با خریداران و سابقه خرید آن‌ها'),const SectionCard(child:Column(children:[ListTile(leading:CircleAvatar(child:Text('ن')),title:Text('نگار محمدی'),subtitle:Text('۳ سفارش • آخرین خرید امروز'),trailing:Text('۸,۴۵۰,۰۰۰ تومان',style:TextStyle(fontWeight:FontWeight.bold))),Divider(),ListTile(leading:CircleAvatar(child:Text('ع')),title:Text('علی رضایی'),subtitle:Text('۵ سفارش • آخرین خرید امروز'),trailing:Text('۱۲,۲۰۰,۰۰۰ تومان',style:TextStyle(fontWeight:FontWeight.bold))),Divider(),ListTile(leading:CircleAvatar(child:Text('س')),title:Text('سارا کریمی'),subtitle:Text('۲ سفارش • آخرین خرید دیروز'),trailing:Text('۳,۱۰۰,۰۰۰ تومان',style:TextStyle(fontWeight:FontWeight.bold)))])),const SizedBox(height:12),const Text('فهرست نمایشی است؛ اطلاعات مشتریان باید از سرویس سفارش‌ها دریافت شود.',style:TextStyle(color:AppTheme.muted,fontSize:11))]);}
