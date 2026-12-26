@@ -15,9 +15,6 @@ String persianDigits(Object? value) {
 
 String money(int value) => value
     .toString()
-    .replaceAllMapped(
-      RegExp(r'(?<=\\d)(?=(\\d{3})+$)'),
-      (_) => ',',
-    );
+    .replaceAllMapped(RegExp(r'(?<=\d)(?=(\d{3})+$)'), (_) => ',');
 
 String moneyLabel(int value) => '${persianDigits(money(value))} تومان';
