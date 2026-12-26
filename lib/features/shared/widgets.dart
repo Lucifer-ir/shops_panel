@@ -113,36 +113,68 @@ class MetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _GlassSurface(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 9),
+        child: Row(
           children: [
-            Row(
-              children: [
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(color: color.withValues(alpha: .10), borderRadius: BorderRadius.circular(11)),
-                  child: Icon(icon, color: color, size: 19),
-                ),
-                const Spacer(),
-                if (hint != null)
-                  Flexible(
-                    child: Text(hint!, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.end, style: const TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 9)),
-                  ),
-              ],
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: .10),
+                borderRadius: BorderRadius.circular(11),
+              ),
+              child: Icon(icon, color: color, size: 18),
             ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  alignment: Alignment.centerRight,
-                  child: Text(value, style: const TextStyle(fontFamily: 'Dana', fontSize: 20, fontWeight: FontWeight.w800, color: AppTheme.ink)),
-                ),
-                const SizedBox(height: 3),
-                Text(title, style: const TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 11)),
-              ],
+            const SizedBox(width: 9),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: 'Dana',
+                      color: AppTheme.muted,
+                      fontSize: 10,
+                      height: 1.25,
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      value,
+                      maxLines: 1,
+                      style: const TextStyle(
+                        fontFamily: 'Dana',
+                        fontSize: 17,
+                        height: 1.1,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.ink,
+                      ),
+                    ),
+                  ),
+                  if (hint != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      hint!,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(
+                        fontFamily: 'Dana',
+                        color: AppTheme.muted,
+                        fontSize: 8,
+                        height: 1.1,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
             ),
           ],
         ),
