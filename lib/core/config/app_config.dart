@@ -6,7 +6,7 @@ class AppConfig {
     'API_BASE_URL',
     defaultValue: '',
   );
-  static const appName = 'پنل فروشگاه';
+  static const appName = 'بیموکالا';
   static const currency = 'تومان';
   static const appVersion = String.fromEnvironment(
     'APP_VERSION',
