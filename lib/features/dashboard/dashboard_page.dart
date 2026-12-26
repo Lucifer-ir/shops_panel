@@ -92,7 +92,7 @@ class DashboardPage extends StatelessWidget {
               title: 'روند فروش',
               trailing: const Text(
                 '۷ روز اخیر',
-                style: TextStyle(color: AppTheme.muted, fontSize: 10),
+                style: TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 10),
               ),
               child: SizedBox(
                 height: 190,
@@ -213,15 +213,15 @@ class DashboardPage extends StatelessWidget {
                 contentPadding: EdgeInsets.zero,
                 title: Text(
                   order.id,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+                  style: const TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w700),
                 ),
                 subtitle: Text(
                   '${order.customer} • ${order.date}',
-                  style: const TextStyle(fontSize: 11),
+                  style: const TextStyle(fontFamily: 'Dana', fontSize: 11),
                 ),
                 trailing: Text(
                   moneyLabel(order.total),
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+                  style: const TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w700),
                 ),
               );
             }).toList(),
@@ -240,7 +240,7 @@ Widget _chartLabel(double value, TitleMeta meta) {
     padding: const EdgeInsets.only(top: 4),
     child: Text(
       label,
-      style: const TextStyle(color: AppTheme.muted, fontSize: 9),
+      style: const TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 9),
     ),
   );
 }
@@ -254,11 +254,11 @@ Widget _stockRow(String label, int count, Color color) => Row(
         ),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(label, style: const TextStyle(fontSize: 12)),
+          child: Text(label, style: const TextStyle(fontFamily: 'Dana', fontSize: 12)),
         ),
         Text(
           persianDigits(count),
-          style: const TextStyle(
+          style: const TextStyle(fontFamily: 'Dana', 
             fontWeight: FontWeight.bold,
             fontSize: 12,
           ),
