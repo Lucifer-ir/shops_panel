@@ -43,7 +43,7 @@ class InventoryPage extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 10),
         SectionCard(
           title: 'موجودی کالاها',
           child: Column(
@@ -100,57 +100,69 @@ Future<void> _adjust(BuildContext context, ShopProduct product) async {
   final quantityController = TextEditingController();
   String movementType = 'ورود';
 
-  await showDialog<void>(
+  await showModalBottomSheet<void>(
     context: context,
-    builder: (dialogContext) {
-      return AlertDialog(
-        title: Text('اصلاح موجودی • ${product.name}'),
-        content: Column(
+    isScrollControlled: true,
+    useSafeArea: true,
+    backgroundColor: Colors.transparent,
+    builder: (sheetContext) => Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(sheetContext).bottom),
+      child: Container(
+        margin: const EdgeInsets.only(top: 52),
+        padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
+        decoration: const BoxDecoration(
+          color: Color(0xFFFDFEFF),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(26)),
+        ),
+        child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            Center(child: Container(width: 38, height: 4, decoration: BoxDecoration(color: AppTheme.border, borderRadius: BorderRadius.circular(4)))),
+            const SizedBox(height: 16),
+            Text('اصلاح موجودی • ${product.name}', style: const TextStyle(fontFamily: 'Dana', fontSize: 17, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 14),
             DropdownButtonFormField<String>(
               initialValue: movementType,
+              decoration: const InputDecoration(labelText: 'نوع گردش'),
               items: const ['ورود', 'خروج']
-                  .map(
-                    (item) => DropdownMenuItem<String>(
-                      value: item,
-                      child: Text(item),
-                    ),
-                  )
+                  .map((item) => DropdownMenuItem<String>(value: item, child: Text(item)))
                   .toList(),
-              onChanged: (value) {
-                movementType = value ?? movementType;
-              },
+              onChanged: (value) => movementType = value ?? movementType,
             ),
+            const SizedBox(height: 9),
             TextField(
               controller: quantityController,
               keyboardType: TextInputType.number,
               decoration: const InputDecoration(labelText: 'تعداد'),
             ),
+            const SizedBox(height: 16),
+            Row(
+              children: [
+                Expanded(child: OutlinedButton(onPressed: () => Navigator.pop(sheetContext), child: const Text('انصراف'))),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: FilledButton(
+                    onPressed: () {
+                      final quantity = int.tryParse(quantityController.text) ?? 0;
+                      if (quantity > 0) {
+                        context.read<ShopState>().adjustStock(
+                          product,
+                          movementType == 'ورود' ? quantity : -quantity,
+                          'اصلاح دستی انبار',
+                        );
+                      }
+                      Navigator.pop(sheetContext);
+                    },
+                    child: const Text('ثبت گردش'),
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext),
-            child: const Text('انصراف'),
-          ),
-          FilledButton(
-            onPressed: () {
-              final quantity = int.tryParse(quantityController.text) ?? 0;
-              if (quantity > 0) {
-                context.read<ShopState>().adjustStock(
-                      product,
-                      movementType == 'ورود' ? quantity : -quantity,
-                      'اصلاح دستی انبار',
-                    );
-              }
-              Navigator.pop(dialogContext);
-            },
-            child: const Text('ثبت گردش'),
-          ),
-        ],
-      );
-    },
+      ),
+    ),
   );
 
   quantityController.dispose();
