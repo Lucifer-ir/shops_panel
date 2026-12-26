@@ -322,4 +322,3 @@ Widget _stockRow(String label, int count, Color color) => Row(
         ),
       ],
     );
-}
