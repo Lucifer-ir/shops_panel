@@ -333,7 +333,7 @@ class _OrderCard extends StatelessWidget {
                         Expanded(
                           child: Text(moneyLabel(order.total), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontFamily: 'Dana', fontSize: 11, fontWeight: FontWeight.w800, color: AppTheme.ink)),
                         ),
-                        const Icon(Icons.arrow_back_ios_new_rounded, size: 12, color: AppTheme.muted),
+                        const Icon(Icons.chevron_left_rounded, size: 12, color: AppTheme.muted),
                       ],
                     ),
                   ],
