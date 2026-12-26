@@ -12,23 +12,31 @@ class _GlassSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(20),
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+          filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
           child: Container(
             padding: padding,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .78),
-              borderRadius: BorderRadius.circular(18),
+              color: Colors.white.withValues(alpha: .68),
+              borderRadius: BorderRadius.circular(20),
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [
+                  Colors.white.withValues(alpha: .84),
+                  const Color(0xFFEAF4FA).withValues(alpha: .62),
+                ],
+              ),
               border: Border.all(
                 color: Colors.white.withValues(alpha: .92),
-                width: 1.1,
+                width: 1.0,
               ),
               boxShadow: [
                 BoxShadow(
                   color: AppTheme.ink.withValues(alpha: .035),
-                  blurRadius: 18,
-                  offset: const Offset(0, 5),
+                  blurRadius: 22,
+                  offset: const Offset(0, 7),
                 ),
               ],
             ),
@@ -105,7 +113,7 @@ class MetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _GlassSurface(
-        padding: const EdgeInsets.all(11),
+        padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -162,7 +170,7 @@ class PageBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(12, 12, 12, 124),
+        padding: const EdgeInsets.fromLTRB(14, 12, 14, 148),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1450),
           child: TweenAnimationBuilder<double>(
