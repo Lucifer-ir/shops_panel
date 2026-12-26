@@ -36,6 +36,48 @@ jobs:
       - name: Generate Android platform files
         run: flutter create --platforms=android --org ir.websera .
 
+      - name: Set Android compile SDK
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          candidates = [
+              Path("android/app/build.gradle"),
+              Path("android/app/build.gradle.kts"),
+          ]
+          found = False
+          for path in candidates:
+              if not path.exists():
+                  continue
+              source = path.read_text()
+              if path.suffix == ".kts":
+                  updated, count = re.subn(
+                      r"(?m)^(\\s*compileSdk\\s*=\\s*).+$",
+                      r"\\g<1>36",
+                      source,
+                  )
+              else:
+                  updated, count = re.subn(
+                      r"(?m)^(\\s*compileSdkVersion\\s+).+$",
+                      r"\\g<1>36",
+                      source,
+                  )
+                  if count == 0:
+                      updated, count = re.subn(
+                          r"(?m)^(\\s*compileSdk\\s*=\\s*).+$",
+                          r"\\g<1>36",
+                          source,
+                      )
+              if count:
+                  path.write_text(updated)
+                  found = True
+                  print(f"Set compile SDK 36 in {path}")
+          if not found:
+              raise SystemExit("Could not locate compileSdk setting in Android app Gradle file")
+          PY
+
       - name: Resolve packages
         run: flutter pub get
 
