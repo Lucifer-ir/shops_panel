@@ -5,14 +5,14 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_theme.dart';
 
 class _GlassSurface extends StatelessWidget {
-  const _GlassSurface({required this.child, this.padding = const EdgeInsets.all(14)});
+  const _GlassSurface({required this.child, this.padding = const EdgeInsets.all(12)});
 
   final Widget child;
   final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(16),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
           child: Container(
@@ -47,14 +47,14 @@ class PageHeading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-        padding: const EdgeInsets.only(bottom: 14),
+        padding: const EdgeInsets.only(bottom: 10),
         child: Row(
           children: [
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(fontFamily: 'Dana', fontSize: 20, fontWeight: FontWeight.w800, color: AppTheme.ink)),
+                  Text(title, style: const TextStyle(fontFamily: 'Dana', fontSize: 18, fontWeight: FontWeight.w800, color: AppTheme.ink)),
                   const SizedBox(height: 3),
                   Text(subtitle, style: const TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 11)),
                 ],
@@ -87,7 +87,7 @@ class SectionCard extends StatelessWidget {
                   if (trailing != null) trailing!,
                 ],
               ),
-            if (title != null) const SizedBox(height: 10),
+            if (title != null) const SizedBox(height: 8),
             child,
           ],
         ),
@@ -105,7 +105,7 @@ class MetricCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => _GlassSurface(
-        padding: const EdgeInsets.all(13),
+        padding: const EdgeInsets.all(11),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -162,7 +162,7 @@ class PageBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(14, 14, 14, 18),
+        padding: const EdgeInsets.fromLTRB(12, 12, 12, 124),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1450),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
