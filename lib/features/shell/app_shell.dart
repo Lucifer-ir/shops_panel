@@ -102,9 +102,25 @@ class _AppShellState extends State<AppShell> {
                         Expanded(
                           child: ColoredBox(
                             color: AppTheme.canvas,
-                            child: IndexedStack(
-                              index: selected,
-                              children: pages,
+                            child: AnimatedSwitcher(
+                              duration: const Duration(milliseconds: 260),
+                              reverseDuration: const Duration(milliseconds: 180),
+                              switchInCurve: Curves.easeOutCubic,
+                              switchOutCurve: Curves.easeInCubic,
+                              transitionBuilder: (child, animation) => FadeTransition(
+                                opacity: animation,
+                                child: SlideTransition(
+                                  position: Tween<Offset>(
+                                    begin: const Offset(0, .025),
+                                    end: Offset.zero,
+                                  ).animate(animation),
+                                  child: child,
+                                ),
+                              ),
+                              child: KeyedSubtree(
+                                key: ValueKey(selected),
+                                child: pages[selected],
+                              ),
                             ),
                           ),
                         ),
@@ -132,9 +148,9 @@ class _AppShellState extends State<AppShell> {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
           child: Container(
-            height: 70,
+            height: 66,
             decoration: BoxDecoration(
-              color: const Color(0xA6DCEAF2),
+              color: const Color(0xB8EAF3F8),
               borderRadius: BorderRadius.circular(24),
               border: Border.all(color: Colors.white.withValues(alpha: .72), width: 1.2),
               boxShadow: [
@@ -252,7 +268,7 @@ class _AppShellState extends State<AppShell> {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('فروشگاه من', style: TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w700, fontSize: 12)),
+                Text('بیموکالا', style: TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w700, fontSize: 12)),
                 Text('مدیر فروشگاه', style: TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 10)),
               ],
             ),
@@ -271,7 +287,7 @@ class _Brand extends StatelessWidget {
         children: [
           Icon(Icons.storefront_rounded, color: AppTheme.primary, size: 24),
           SizedBox(width: 7),
-          Text('پنل فروشگاه', style: TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w800, fontSize: 16, color: AppTheme.ink)),
+          Text('بیموکالا', style: TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w800, fontSize: 16, color: AppTheme.ink)),
         ],
       );
 }
