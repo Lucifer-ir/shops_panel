@@ -7,31 +7,23 @@ class ShopsPanelApp extends StatelessWidget {
   const ShopsPanelApp({super.key});
 
   @override
-  Widget build(BuildContext context) => MaterialApp(
-        title: 'پنل مدیریت فروشگاه',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        builder: (context, child) {
-          final inheritedTheme = Theme.of(context);
-          final appTheme = inheritedTheme.copyWith(
-            textTheme: inheritedTheme.textTheme.apply(fontFamily: 'Dana'),
-            primaryTextTheme:
-                inheritedTheme.primaryTextTheme.apply(fontFamily: 'Dana'),
-          );
-          return Theme(
-            data: appTheme,
-            child: DefaultTextStyle(
-              style: const TextStyle(
-                fontFamily: 'Dana',
-                package: null,
-              ),
-              child: child ?? const SizedBox.shrink(),
-            ),
-          );
-        },
-        home: const Directionality(
-          textDirection: TextDirection.rtl,
-          child: AppShell(),
+  Widget build(BuildContext context) {
+    final theme = AppTheme.light;
+    return MaterialApp(
+      title: 'پنل مدیریت فروشگاه',
+      debugShowCheckedModeBanner: false,
+      theme: theme,
+      builder: (context, child) => Theme(
+        data: theme,
+        child: DefaultTextStyle(
+          style: theme.textTheme.bodyMedium!.copyWith(fontFamily: 'Dana'),
+          child: child ?? const SizedBox.shrink(),
         ),
-      );
+      ),
+      home: const Directionality(
+        textDirection: TextDirection.rtl,
+        child: AppShell(),
+      ),
+    );
+  }
 }
