@@ -8,13 +8,70 @@ import '../../../core/utils/formatters.dart';
 import '../../orders/orders_page.dart';
 import '../../shared/widgets.dart';
 
-class DashboardPage extends StatelessWidget {
+class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
+
+  @override
+  State<DashboardPage> createState() => _DashboardPageState();
+}
+
+class _DashboardPageState extends State<DashboardPage> {
+  String _range = 'هفته';
+
+  static const _ranges = ['امروز', 'هفته', 'ماه', 'همه'];
+
+  List<FlSpot> get _spots {
+    switch (_range) {
+      case 'امروز':
+        return const [
+          FlSpot(0, 1.2), FlSpot(1, 2.4), FlSpot(2, 1.8),
+          FlSpot(3, 3.6), FlSpot(4, 3.1), FlSpot(5, 4.8),
+          FlSpot(6, 5.4),
+        ];
+      case 'ماه':
+        return const [
+          FlSpot(0, 3.2), FlSpot(1, 4.1), FlSpot(2, 3.7),
+          FlSpot(3, 5.3), FlSpot(4, 5.0), FlSpot(5, 6.4),
+        ];
+      case 'همه':
+        return const [
+          FlSpot(0, 2.1), FlSpot(1, 2.8), FlSpot(2, 3.6),
+          FlSpot(3, 3.2), FlSpot(4, 4.4), FlSpot(5, 5.1),
+          FlSpot(6, 4.8), FlSpot(7, 6.0), FlSpot(8, 6.7),
+          FlSpot(9, 6.2), FlSpot(10, 7.3), FlSpot(11, 7.8),
+        ];
+      default:
+        return const [
+          FlSpot(0, 2), FlSpot(1, 3.8), FlSpot(2, 3.1),
+          FlSpot(3, 5.4), FlSpot(4, 4.7), FlSpot(5, 6.8),
+          FlSpot(6, 6.1),
+        ];
+    }
+  }
+
+  String _bottomLabel(double value) {
+    final index = value.toInt();
+    switch (_range) {
+      case 'امروز':
+        const labels = ['۸', '۱۰', '۱۲', '۱۴', '۱۶', '۱۸', '۲۰'];
+        return index >= 0 && index < labels.length ? labels[index] : '';
+      case 'ماه':
+        const labels = ['۱', '۶', '۱۱', '۱۶', '۲۱', '۲۶'];
+        return index >= 0 && index < labels.length ? labels[index] : '';
+      case 'همه':
+        const labels = ['فر', 'ار', 'خر', 'تیر', 'م', 'شه', 'م', 'آب', 'م', 'م', 'ب', 'اس'];
+        return index >= 0 && index < labels.length ? labels[index] : '';
+      default:
+        const labels = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
+        return index >= 0 && index < labels.length ? labels[index] : '';
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final state = context.watch<ShopState>();
     final screenWidth = MediaQuery.sizeOf(context).width;
+    final maxX = (_spots.length - 1).toDouble();
 
     final metrics = <Widget>[
       MetricCard(
@@ -77,11 +134,7 @@ class DashboardPage extends StatelessWidget {
               runSpacing: gap,
               children: [
                 for (final metric in metrics)
-                  SizedBox(
-                    width: cardWidth,
-                    height: 104,
-                    child: metric,
-                  ),
+                  SizedBox(width: cardWidth, height: 88, child: metric),
               ],
             );
           },
@@ -89,102 +142,171 @@ class DashboardPage extends StatelessWidget {
         const SizedBox(height: 12),
         SectionCard(
           title: 'روند فروش',
-          trailing: const Text(
-            '۷ روز اخیر',
-            style: TextStyle(
+          trailing: Text(
+            _range == 'امروز'
+                ? 'امروز'
+                : _range == 'هفته'
+                    ? '۷ روز اخیر'
+                    : _range == 'ماه'
+                        ? '۳۰ روز اخیر'
+                        : '۱۲ ماه اخیر',
+            style: const TextStyle(
               fontFamily: 'Dana',
               color: AppTheme.muted,
               fontSize: 10,
             ),
           ),
-          child: SizedBox(
-            height: screenWidth < 380 ? 174 : 190,
-            child: LineChart(
-              LineChartData(
-                minX: 0,
-                maxX: 6,
-                minY: 0,
-                maxY: 8,
-                clipData: const FlClipData.all(),
-                gridData: FlGridData(
-                  show: true,
-                  drawVerticalLine: false,
-                  horizontalInterval: 2,
-                  getDrawingHorizontalLine: (_) => FlLine(
-                    color: AppTheme.ink.withValues(alpha: .075),
-                    strokeWidth: 1,
-                    dashArray: [4, 5],
-                  ),
+          child: Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(3),
+                decoration: BoxDecoration(
+                  color: AppTheme.ink.withValues(alpha: .035),
+                  borderRadius: BorderRadius.circular(13),
                 ),
-                titlesData: FlTitlesData(
-                  topTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  rightTitles: const AxisTitles(
-                    sideTitles: SideTitles(showTitles: false),
-                  ),
-                  leftTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      reservedSize: 24,
-                      interval: 2,
-                      getTitlesWidget: _chartLabel,
-                    ),
-                  ),
-                  bottomTitles: AxisTitles(
-                    sideTitles: SideTitles(
-                      showTitles: true,
-                      reservedSize: 23,
-                      interval: 1,
-                      getTitlesWidget: _chartLabel,
-                    ),
-                  ),
-                ),
-                borderData: FlBorderData(show: false),
-                lineTouchData: LineTouchData(
-                  handleBuiltInTouches: true,
-                  touchTooltipData: LineTouchTooltipData(
-                    getTooltipItems: (spots) => spots
-                        .map(
-                          (spot) => LineTooltipItem(
-                            persianDigits(spot.y.toStringAsFixed(1)),
-                            const TextStyle(
-                              fontFamily: 'Dana',
-                              color: Colors.white,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
+                child: Row(
+                  children: [
+                    for (final range in _ranges)
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () => setState(() => _range = range),
+                          child: AnimatedContainer(
+                            duration: const Duration(milliseconds: 220),
+                            curve: Curves.easeOutCubic,
+                            padding: const EdgeInsets.symmetric(vertical: 8),
+                            decoration: BoxDecoration(
+                              color: _range == range
+                                  ? Colors.white.withValues(alpha: .94)
+                                  : Colors.transparent,
+                              borderRadius: BorderRadius.circular(10),
+                              boxShadow: _range == range
+                                  ? [
+                                      BoxShadow(
+                                        color: AppTheme.ink.withValues(alpha: .06),
+                                        blurRadius: 8,
+                                        offset: const Offset(0, 2),
+                                      ),
+                                    ]
+                                  : null,
+                            ),
+                            child: Text(
+                              range,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                fontFamily: 'Dana',
+                                fontSize: 10,
+                                fontWeight: _range == range
+                                    ? FontWeight.w800
+                                    : FontWeight.w500,
+                                color: _range == range
+                                    ? AppTheme.primary
+                                    : AppTheme.muted,
+                              ),
                             ),
                           ),
-                        )
-                        .toList(),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 10),
+              SizedBox(
+                height: screenWidth < 380 ? 160 : 178,
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 260),
+                  switchInCurve: Curves.easeOutCubic,
+                  child: LineChart(
+                    key: ValueKey(_range),
+                    LineChartData(
+                      minX: 0,
+                      maxX: maxX,
+                      minY: 0,
+                      maxY: 9,
+                      clipData: const FlClipData.all(),
+                      gridData: FlGridData(
+                        show: true,
+                        drawVerticalLine: false,
+                        horizontalInterval: 2,
+                        getDrawingHorizontalLine: (_) => FlLine(
+                          color: AppTheme.ink.withValues(alpha: .075),
+                          strokeWidth: 1,
+                          dashArray: [4, 5],
+                        ),
+                      ),
+                      titlesData: FlTitlesData(
+                        topTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
+                        rightTitles: const AxisTitles(
+                          sideTitles: SideTitles(showTitles: false),
+                        ),
+                        leftTitles: AxisTitles(
+                          sideTitles: SideTitles(
+                            showTitles: true,
+                            reservedSize: 22,
+                            interval: 2,
+                            getTitlesWidget: _chartValueLabel,
+                          ),
+                        ),
+                        bottomTitles: AxisTitles(
+                          sideTitles: SideTitles(
+                            showTitles: true,
+                            reservedSize: 22,
+                            interval: _range == 'همه' ? 1 : 1,
+                            getTitlesWidget: (value, meta) => Padding(
+                              padding: const EdgeInsets.only(top: 5),
+                              child: Text(
+                                _bottomLabel(value),
+                                style: const TextStyle(
+                                  fontFamily: 'Dana',
+                                  color: AppTheme.muted,
+                                  fontSize: 9,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      borderData: FlBorderData(show: false),
+                      lineTouchData: LineTouchData(
+                        handleBuiltInTouches: true,
+                        touchTooltipData: LineTouchTooltipData(
+                          getTooltipItems: (spots) => spots
+                              .map(
+                                (spot) => LineTooltipItem(
+                                  persianDigits(spot.y.toStringAsFixed(1)),
+                                  const TextStyle(
+                                    fontFamily: 'Dana',
+                                    color: Colors.white,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              )
+                              .toList(),
+                        ),
+                      ),
+                      lineBarsData: [
+                        LineChartBarData(
+                          isCurved: true,
+                          curveSmoothness: .22,
+                          barWidth: 2.8,
+                          color: AppTheme.primary,
+                          dotData: const FlDotData(show: false),
+                          belowBarData: BarAreaData(
+                            show: true,
+                            color: AppTheme.primary.withValues(alpha: .075),
+                          ),
+                          spots: _spots,
+                        ),
+                      ],
+                    ),
+                    duration: const Duration(milliseconds: 420),
+                    curve: Curves.easeOutCubic,
                   ),
                 ),
-                lineBarsData: [
-                  LineChartBarData(
-                    isCurved: true,
-                    curveSmoothness: .22,
-                    barWidth: 2.8,
-                    color: AppTheme.primary,
-                    dotData: const FlDotData(show: false),
-                    belowBarData: BarAreaData(
-                      show: true,
-                      color: AppTheme.primary.withValues(alpha: .075),
-                    ),
-                    spots: const [
-                      FlSpot(0, 2),
-                      FlSpot(1, 3.8),
-                      FlSpot(2, 3.1),
-                      FlSpot(3, 5.4),
-                      FlSpot(4, 4.7),
-                      FlSpot(5, 6.8),
-                      FlSpot(6, 6.1),
-                    ],
-                  ),
-                ],
               ),
-              duration: const Duration(milliseconds: 450),
-              curve: Curves.easeOutCubic,
-            ),
+            ],
           ),
         ),
         const SizedBox(height: 12),
@@ -273,25 +395,17 @@ class DashboardPage extends StatelessWidget {
   }
 }
 
-Widget _chartLabel(double value, TitleMeta meta) {
-  final label = meta.axisSide == AxisSide.bottom
-      ? persianDigits(value.toInt() + 1)
-      : persianDigits(value.toInt());
-  return Padding(
-    padding: EdgeInsets.only(
-      top: meta.axisSide == AxisSide.bottom ? 5 : 0,
-      right: meta.axisSide == AxisSide.left ? 3 : 0,
-    ),
-    child: Text(
-      label,
-      style: const TextStyle(
-        fontFamily: 'Dana',
-        color: AppTheme.muted,
-        fontSize: 9,
+Widget _chartValueLabel(double value, TitleMeta meta) => Padding(
+      padding: const EdgeInsets.only(right: 3),
+      child: Text(
+        persianDigits(value.toInt()),
+        style: const TextStyle(
+          fontFamily: 'Dana',
+          color: AppTheme.muted,
+          fontSize: 9,
+        ),
       ),
-    ),
-  );
-}
+    );
 
 Widget _stockRow(String label, int count, Color color) => Row(
       children: [
@@ -322,3 +436,4 @@ Widget _stockRow(String label, int count, Color color) => Row(
         ),
       ],
     );
+}
