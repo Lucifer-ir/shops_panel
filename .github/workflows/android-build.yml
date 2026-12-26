@@ -57,7 +57,7 @@ jobs:
               updated, count = re.subn(pattern, r"\g<1>36", source)
           else:
               pattern = r"(?m)^(\s*compileSdk(?:Version)?\s+).+$"
-              updated, count = re.subn(pattern, r"\\g<1>36", source)
+              updated, count = re.subn(pattern, r"\g<1>36", source)
 
           if count != 1:
               raise SystemExit(
