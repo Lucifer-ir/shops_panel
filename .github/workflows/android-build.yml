@@ -36,28 +36,47 @@ jobs:
       - name: Generate Android platform files
         run: flutter create --platforms=android --org ir.websera .
 
-      - name: Set Android compile SDK
+      - name: Configure Android SDK versions
         shell: bash
         run: |
           python3 - <<'PY'
           from pathlib import Path
           import re
 
-          path = Path("android/app/build.gradle.kts")
-          if not path.exists():
-              path = Path("android/app/build.gradle")
-          if not path.exists():
+          candidates = [
+              Path("android/app/build.gradle.kts"),
+              Path("android/app/build.gradle"),
+          ]
+          gradle_file = next((p for p in candidates if p.exists()), None)
+          if gradle_file is None:
               raise SystemExit("Android app Gradle file was not generated")
 
-          source = path.read_text()
-          pattern = r"(?m)^(\s*compileSdk(?:Version)?\s*(?:=\s*)?).+$"
-          updated, count = re.subn(pattern, r"\g<1>36", source)
+          source = gradle_file.read_text()
+          if gradle_file.suffix == ".kts":
+              pattern = r"(?m)^(\s*compileSdk\s*=\s*)\d+\s*$"
+          else:
+              pattern = r"(?m)^(\s*compileSdk(?:Version)?\s+)(\d+)\s*$"
+
+          if gradle_file.suffix == ".kts":
+              updated, count = re.subn(pattern, r"\g<1>36", source)
+          else:
+              updated, count = re.subn(pattern, r"\g<1>36", source)
+
           if count != 1:
-              raise SystemExit(f"Expected one compileSdk declaration in {path}, found {count}")
-          path.write_text(updated)
-          print(f"Configured compileSdk 36 in {path}")
+              raise SystemExit(
+                  f"Expected exactly one compileSdk declaration in {gradle_file}; found {count}"
+              )
+
+          gradle_file.write_text(updated)
+          print(f"Configured compileSdk 36 in {gradle_file}")
+
+          # Keep target SDK unchanged unless the project explicitly needs it.
           print("\n".join(line for line in updated.splitlines() if "compileSdk" in line))
           PY
+
+      - name: Install Android SDK platform
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Resolve packages
         run: flutter pub get
