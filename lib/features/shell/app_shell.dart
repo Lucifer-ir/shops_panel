@@ -130,17 +130,17 @@ class _AppShellState extends State<AppShell> {
   Widget _floatingDock() => ClipRRect(
         borderRadius: BorderRadius.circular(24),
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+          filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
           child: Container(
             height: 70,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: .64),
+              color: const Color(0xA6DCEAF2),
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: Colors.white.withValues(alpha: .78)),
+              border: Border.all(color: Colors.white.withValues(alpha: .72), width: 1.2),
               boxShadow: [
                 BoxShadow(
                   color: AppTheme.ink.withValues(alpha: .07),
-                  blurRadius: 24,
+                  blurRadius: 30,
                   offset: const Offset(0, 8),
                 ),
               ],
