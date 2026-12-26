@@ -107,6 +107,13 @@ class _AppShellState extends State<AppShell> {
                               reverseDuration: const Duration(milliseconds: 180),
                               switchInCurve: Curves.easeOutCubic,
                               switchOutCurve: Curves.easeInCubic,
+                              layoutBuilder: (currentChild, previousChildren) => Stack(
+                                alignment: Alignment.topCenter,
+                                children: [
+                                  ...previousChildren,
+                                  if (currentChild != null) currentChild,
+                                ],
+                              ),
                               transitionBuilder: (child, animation) => FadeTransition(
                                 opacity: animation,
                                 child: SlideTransition(
