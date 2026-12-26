@@ -92,6 +92,37 @@ jobs:
       - name: Resolve packages
         run: flutter pub get
 
+      - name: Align Android plugin compile SDK versions
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          import re
+
+          pub_cache = Path(os.environ.get("PUB_CACHE", Path.home() / ".pub-cache"))
+          if not pub_cache.exists():
+              raise SystemExit(f"Pub cache not found: {pub_cache}")
+
+          changed = []
+          for gradle_file in pub_cache.glob("hosted/pub.dev/*/android/build.gradle*"):
+              source = gradle_file.read_text()
+              if gradle_file.suffix == ".kts":
+                  pattern = r"(?m)^(\s*compileSdk\s*=\s*).+$"
+                  updated, count = re.subn(pattern, r"\g<1>36", source)
+              else:
+                  pattern = r"(?m)^(\s*compileSdk(?:Version)?\s+).+$"
+                  updated, count = re.subn(pattern, r"\g<1>36", source)
+
+              if count:
+                  gradle_file.write_text(updated)
+                  changed.append(str(gradle_file))
+
+          print(f"Updated compileSdk to 36 in {len(changed)} Android plugin(s).")
+          for path in changed:
+              print(path)
+          PY
+
       - name: Analyze Dart code
         run: flutter analyze
 
