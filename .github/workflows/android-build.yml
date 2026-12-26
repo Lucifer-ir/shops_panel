@@ -305,7 +305,6 @@ jobs:
           DefaultGroupName=Bimokala
           OutputDir=.
           OutputBaseFilename=__OUTPUT__
-          SetupIconFile=
           Compression=lzma2
           SolidCompression=yes
           WizardStyle=modern
