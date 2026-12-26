@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import '../../core/config/app_config.dart';
 import '../../core/theme/app_theme.dart';
 import '../dashboard/dashboard_page.dart';
@@ -61,10 +62,18 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 1000;
 
-    return SafeArea(
-      top: true,
-      bottom: false,
-      child: Scaffold(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.white,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+        systemNavigationBarColor: AppTheme.canvas,
+        systemNavigationBarIconBrightness: Brightness.dark,
+      ),
+      child: SafeArea(
+        top: true,
+        bottom: false,
+        child: Scaffold(
         body: Row(
           children: [
             if (wide)
@@ -121,6 +130,7 @@ class _AppShellState extends State<AppShell> {
                   ),
                 ),
               ),
+        ),
       ),
     );
   }
