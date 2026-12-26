@@ -251,61 +251,86 @@ class _AppShellState extends State<AppShell> {
   }
 
   Widget _topbar() => Container(
-        height: 68,
-        padding: const EdgeInsets.symmetric(horizontal: 15),
+        height: 72,
+        width: double.infinity,
+        padding: const EdgeInsetsDirectional.only(start: 20, end: 20),
         decoration: BoxDecoration(
-          color: Colors.white.withValues(alpha: .94),
+          color: Colors.white.withValues(alpha: .97),
           border: const Border(bottom: BorderSide(color: AppTheme.border, width: .7)),
-          boxShadow: [BoxShadow(color: AppTheme.ink.withValues(alpha: .025), blurRadius: 14, offset: const Offset(0, 3))],
+          boxShadow: [
+            BoxShadow(
+              color: AppTheme.ink.withValues(alpha: .025),
+              blurRadius: 12,
+              offset: const Offset(0, 3),
+            ),
+          ],
         ),
         child: Row(
           children: [
-            const _Brand(),
-            const Spacer(),
+            // Keep the account control compact so it never pushes against
+            // the screen edge on narrow phones.
+            Flexible(
+              flex: 0,
+              child: Material(
+                color: Colors.transparent,
+                child: InkWell(
+                  onTap: () => setState(() => selected = 8),
+                  borderRadius: BorderRadius.circular(14),
+                  child: Container(
+                    constraints: const BoxConstraints(maxWidth: 174),
+                    padding: const EdgeInsetsDirectional.fromSTEB(7, 6, 9, 6),
+                    decoration: BoxDecoration(
+                      color: AppTheme.primary.withValues(alpha: .055),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: AppTheme.primary.withValues(alpha: .08)),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        CircleAvatar(
+                          radius: 16,
+                          backgroundColor: Color(0xFFE2F1FA),
+                          child: Icon(Icons.person_rounded, color: AppTheme.primary, size: 18),
+                        ),
+                        SizedBox(width: 7),
+                        Flexible(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'مدیر فروشگاه',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w800, fontSize: 9, color: AppTheme.ink),
+                              ),
+                              SizedBox(height: 1),
+                              Text(
+                                'حساب کاربری',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 8),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(width: 3),
+                        Icon(Icons.keyboard_arrow_down_rounded, size: 15, color: AppTheme.muted),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: 9),
             _HeaderAction(
               tooltip: 'اعلان‌ها',
               icon: Icons.notifications_none_rounded,
               badge: true,
               onTap: () => setState(() => selected = 9),
             ),
-            const SizedBox(width: 9),
-            Material(
-              color: Colors.transparent,
-              child: InkWell(
-                onTap: () => setState(() => selected = 8),
-                borderRadius: BorderRadius.circular(15),
-                child: Container(
-                  padding: const EdgeInsetsDirectional.fromSTEB(7, 5, 10, 5),
-                  decoration: BoxDecoration(
-                    color: AppTheme.primary.withValues(alpha: .055),
-                    borderRadius: BorderRadius.circular(15),
-                    border: Border.all(color: AppTheme.primary.withValues(alpha: .08)),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const CircleAvatar(
-                        radius: 17,
-                        backgroundColor: Color(0xFFE2F1FA),
-                        child: Icon(Icons.person_rounded, color: AppTheme.primary, size: 19),
-                      ),
-                      const SizedBox(width: 7),
-                      const Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('مدیر فروشگاه', style: TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w800, fontSize: 10, color: AppTheme.ink)),
-                          SizedBox(height: 1),
-                          Text('حساب کاربری', style: TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 8)),
-                        ],
-                      ),
-                      const SizedBox(width: 5),
-                      const Icon(Icons.keyboard_arrow_down_rounded, size: 16, color: AppTheme.muted),
-                    ],
-                  ),
-                ),
-              ),
-            ),
+            const Spacer(),
+            const _Brand(),
           ],
         ),
       );
