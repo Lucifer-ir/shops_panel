@@ -48,5 +48,7 @@ class ShopState extends ChangeNotifier {
   }
   void updateOrderStatus(String id,OrderStatus status) { final i=_orders.indexWhere((o)=>o.id==id); if(i>=0){_orders[i]=_orders[i].copyWith(status:status);notifyListeners();} }
   void addShipping(ShippingMethod method) { _shipping.add(method); notifyListeners(); }
+  void updateShipping(int index, ShippingMethod method) { if (index >= 0 && index < _shipping.length) { _shipping[index] = method; notifyListeners(); } }
+  void deleteShipping(int index) { if (index >= 0 && index < _shipping.length) { _shipping.removeAt(index); notifyListeners(); } }
   void toggleShipping(int index,bool value) { _shipping[index]=_shipping[index].copyWith(enabled:value);notifyListeners(); }
 }
