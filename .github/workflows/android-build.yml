@@ -50,13 +50,13 @@ jobs:
               raise SystemExit("Android app Gradle file was not generated")
 
           source = path.read_text()
-          pattern = r"(?m)^(\\s*compileSdk(?:Version)?\\s*(?:=\\s*)?).+$"
-          updated, count = re.subn(pattern, r"\\g<1>36", source)
+          pattern = r"(?m)^(\s*compileSdk(?:Version)?\s*(?:=\s*)?).+$"
+          updated, count = re.subn(pattern, r"\g<1>36", source)
           if count != 1:
               raise SystemExit(f"Expected one compileSdk declaration in {path}, found {count}")
           path.write_text(updated)
           print(f"Configured compileSdk 36 in {path}")
-          print("\\n".join(line for line in updated.splitlines() if "compileSdk" in line))
+          print("\n".join(line for line in updated.splitlines() if "compileSdk" in line))
           PY
 
       - name: Resolve packages
