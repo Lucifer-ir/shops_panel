@@ -236,8 +236,8 @@ Widget _chartLabel(double value, TitleMeta meta) {
   final label = value == value.roundToDouble()
       ? value.toInt().toString()
       : value.toStringAsFixed(1);
-  return SideTitleWidget(
-    meta: meta,
+  return Padding(
+    padding: const EdgeInsets.only(top: 4),
     child: Text(
       label,
       style: const TextStyle(color: AppTheme.muted, fontSize: 9),
