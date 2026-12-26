@@ -26,163 +26,179 @@ class _AppShellState extends State<AppShell> {
   int selected = 0;
 
   final pages = const [
-    DashboardPage(),
-    ProductsPage(),
-    OrdersPage(),
-    InventoryPage(),
-    ShippingPage(),
-    FinancePage(),
-    CustomersPage(),
-    MarketingPage(),
+    DashboardPage(), ProductsPage(), OrdersPage(), InventoryPage(),
+    ShippingPage(), FinancePage(), CustomersPage(), MarketingPage(),
     SettingsPage(),
   ];
 
   final labels = const [
-    'نمای کلی',
-    'محصولات',
-    'سفارش‌ها',
-    'موجودی انبار',
-    'روش‌های ارسال',
-    'مالی و تسویه',
-    'مشتریان',
-    'تخفیف‌ها',
-    'تنظیمات',
+    'نمای کلی', 'محصولات', 'سفارش‌ها', 'موجودی انبار', 'روش‌های ارسال',
+    'مالی و تسویه', 'مشتریان', 'تخفیف‌ها', 'تنظیمات',
   ];
 
   final icons = const [
-    Icons.space_dashboard_outlined,
-    Icons.inventory_2_outlined,
-    Icons.shopping_bag_outlined,
-    Icons.warehouse_outlined,
-    Icons.local_shipping_outlined,
-    Icons.account_balance_wallet_outlined,
-    Icons.people_alt_outlined,
-    Icons.sell_outlined,
-    Icons.settings_outlined,
+    Icons.space_dashboard_outlined, Icons.inventory_2_outlined,
+    Icons.shopping_bag_outlined, Icons.warehouse_outlined,
+    Icons.local_shipping_outlined, Icons.account_balance_wallet_outlined,
+    Icons.people_alt_outlined, Icons.sell_outlined, Icons.settings_outlined,
   ];
 
   @override
   Widget build(BuildContext context) {
     final wide = MediaQuery.sizeOf(context).width >= 1000;
-
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: const SystemUiOverlayStyle(
         statusBarColor: Colors.white,
         statusBarIconBrightness: Brightness.dark,
         statusBarBrightness: Brightness.light,
-        systemNavigationBarColor: Colors.white,
+        systemNavigationBarColor: AppTheme.canvas,
         systemNavigationBarIconBrightness: Brightness.dark,
-        systemNavigationBarDividerColor: Colors.white,
+        systemNavigationBarDividerColor: AppTheme.canvas,
+        systemNavigationBarContrastEnforced: false,
       ),
       child: Scaffold(
-        backgroundColor: Colors.white,
-        body: SafeArea(
-          top: true,
-          bottom: false,
-          child: Row(
-            children: [
-              if (wide)
-                Container(
-                  width: 240,
-                  color: Colors.white,
-                  child: Column(
-                    children: [
-                      const SizedBox(height: 20),
-                      const _Brand(),
-                      const SizedBox(height: 20),
-                      Expanded(
-                        child: ListView.builder(
-                          itemCount: labels.length,
-                          itemBuilder: (context, i) => _nav(i),
-                        ),
-                      ),
-                      const Divider(height: 1),
-                      Padding(
-                        padding: const EdgeInsets.all(12),
-                        child: Text(
-                          'نسخه فروشنده • ${AppConfig.fullVersion}',
-                          style: const TextStyle(
-                            color: AppTheme.muted,
-                            fontSize: 10,
+        backgroundColor: AppTheme.canvas,
+        body: Stack(
+          children: [
+            SafeArea(
+              top: true,
+              bottom: false,
+              child: Row(
+                children: [
+                  if (wide)
+                    Container(
+                      width: 240,
+                      color: Colors.white,
+                      child: Column(
+                        children: [
+                          const SizedBox(height: 20),
+                          const _Brand(),
+                          const SizedBox(height: 20),
+                          Expanded(
+                            child: ListView.builder(
+                              itemCount: labels.length,
+                              itemBuilder: (context, i) => _nav(i),
+                            ),
                           ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              Expanded(
-                child: Column(
-                  children: [
-                    _topbar(),
-                    Expanded(
-                      child: ColoredBox(
-                        color: AppTheme.canvas,
-                        child: IndexedStack(
-                          index: selected,
-                          children: pages,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-        bottomNavigationBar: wide
-            ? null
-            : SafeArea(
-                top: false,
-                minimum: const EdgeInsets.fromLTRB(14, 0, 14, 10),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(24),
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: .72),
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: .92),
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: AppTheme.ink.withValues(alpha: .08),
-                            blurRadius: 22,
-                            offset: const Offset(0, 7),
+                          const Divider(height: 1),
+                          Padding(
+                            padding: const EdgeInsets.all(12),
+                            child: Text(
+                              'نسخه فروشنده • ${AppConfig.fullVersion}',
+                              style: const TextStyle(
+                                fontFamily: 'Dana',
+                                color: AppTheme.muted,
+                                fontSize: 10,
+                              ),
+                            ),
                           ),
                         ],
                       ),
-                      child: NavigationBar(
-                        height: 68,
-                        backgroundColor: Colors.transparent,
-                        elevation: 0,
-                        shadowColor: Colors.transparent,
-                        surfaceTintColor: Colors.transparent,
-                        indicatorColor: AppTheme.primary.withValues(alpha: .12),
-                        selectedIndex: selected < 5 ? selected : 0,
-                        onDestinationSelected: (index) =>
-                            setState(() => selected = index),
-                        destinations: List.generate(
-                          5,
-                          (index) => NavigationDestination(
-                            icon: Icon(icons[index], size: 21),
-                            selectedIcon: Icon(
-                              icons[index],
-                              size: 21,
-                              color: AppTheme.primary,
+                    ),
+                  Expanded(
+                    child: Column(
+                      children: [
+                        _topbar(),
+                        Expanded(
+                          child: ColoredBox(
+                            color: AppTheme.canvas,
+                            child: IndexedStack(
+                              index: selected,
+                              children: pages,
                             ),
-                            label: labels[index],
                           ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (!wide)
+              Positioned(
+                left: 14,
+                right: 14,
+                bottom: MediaQuery.paddingOf(context).bottom + 10,
+                child: _floatingDock(),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _floatingDock() => ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+          child: Container(
+            height: 70,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: .64),
+              borderRadius: BorderRadius.circular(24),
+              border: Border.all(color: Colors.white.withValues(alpha: .78)),
+              boxShadow: [
+                BoxShadow(
+                  color: AppTheme.ink.withValues(alpha: .07),
+                  blurRadius: 24,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            child: Row(
+              children: List.generate(5, (index) {
+                final active = selected == index;
+                return Expanded(
+                  child: Semantics(
+                    button: true,
+                    selected: active,
+                    label: labels[index],
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(18),
+                      onTap: () => setState(() => selected = index),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 6),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 180),
+                              curve: Curves.easeOutCubic,
+                              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+                              decoration: BoxDecoration(
+                                color: active ? AppTheme.primary.withValues(alpha: .11) : Colors.transparent,
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                              child: Icon(
+                                icons[index],
+                                size: 21,
+                                color: active ? AppTheme.primary : const Color(0xFF414B57),
+                              ),
+                            ),
+                            const SizedBox(height: 2),
+                            Text(
+                              labels[index],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontFamily: 'Dana',
+                                fontSize: 9,
+                                height: 1.15,
+                                fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                                color: active ? AppTheme.primary : AppTheme.muted,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ),
-                ),
-              ),
-      ),
-    );
-  }
+                );
+              }),
+            ),
+          ),
+        ),
+      );
 
   Widget _nav(int index) {
     final active = selected == index;
@@ -193,17 +209,12 @@ class _AppShellState extends State<AppShell> {
         visualDensity: const VisualDensity(vertical: -2),
         selected: active,
         selectedTileColor: AppTheme.primary.withValues(alpha: .08),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
-        leading: Icon(
-          icons[index],
-          size: 20,
-          color: active ? AppTheme.primary : AppTheme.muted,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+        leading: Icon(icons[index], size: 20, color: active ? AppTheme.primary : AppTheme.muted),
         title: Text(
           labels[index],
           style: TextStyle(
+            fontFamily: 'Dana',
             fontSize: 13,
             color: active ? AppTheme.primary : AppTheme.ink,
             fontWeight: active ? FontWeight.w700 : FontWeight.w500,
@@ -234,31 +245,15 @@ class _AppShellState extends State<AppShell> {
             const CircleAvatar(
               radius: 18,
               backgroundColor: Color(0xFFEAF4FC),
-              child: Icon(
-                Icons.storefront_outlined,
-                color: AppTheme.primary,
-                size: 19,
-              ),
+              child: Icon(Icons.storefront_outlined, color: AppTheme.primary, size: 19),
             ),
             const SizedBox(width: 8),
             const Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'فروشگاه من',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w700,
-                    fontSize: 12,
-                  ),
-                ),
-                Text(
-                  'مدیر فروشگاه',
-                  style: TextStyle(
-                    color: AppTheme.muted,
-                    fontSize: 10,
-                  ),
-                ),
+                Text('فروشگاه من', style: TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w700, fontSize: 12)),
+                Text('مدیر فروشگاه', style: TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 10)),
               ],
             ),
             const SizedBox(width: 4),
@@ -276,14 +271,7 @@ class _Brand extends StatelessWidget {
         children: [
           Icon(Icons.storefront_rounded, color: AppTheme.primary, size: 24),
           SizedBox(width: 7),
-          Text(
-            'پنل فروشگاه',
-            style: TextStyle(
-              fontWeight: FontWeight.w800,
-              fontSize: 16,
-              color: AppTheme.ink,
-            ),
-          ),
+          Text('پنل فروشگاه', style: TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w800, fontSize: 16, color: AppTheme.ink)),
         ],
       );
 }
