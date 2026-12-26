@@ -1,4 +1,4 @@
-name: Android Build
+name: Android Build and Release
 
 on:
   push:
@@ -7,19 +7,21 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: android-build-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
-    name: Build release APK
+    name: Build and publish versioned APK
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install Java
         uses: actions/setup-java@v4
@@ -66,7 +68,6 @@ jobs:
 
           gradle_file.write_text(updated)
           print(f"Configured compileSdk 36 in {gradle_file}")
-          print("\n".join(line for line in updated.splitlines() if "compileSdk" in line))
           PY
 
       - name: Install Android SDK platform
@@ -74,18 +75,16 @@ jobs:
         run: |
           SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
           if [ -z "$SDK_ROOT" ] || [ ! -d "$SDK_ROOT" ]; then
-            echo "Android SDK root was not found (ANDROID_HOME/ANDROID_SDK_ROOT)." >&2
+            echo "Android SDK root was not found." >&2
             exit 1
           fi
 
           SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -type f -name sdkmanager -path '*/bin/sdkmanager' -print -quit 2>/dev/null || true)"
           if [ -z "$SDKMANAGER" ]; then
             echo "sdkmanager was not found under $SDK_ROOT/cmdline-tools." >&2
-            find "$SDK_ROOT" -maxdepth 5 -type f -name sdkmanager -print || true
             exit 1
           fi
 
-          echo "Using SDK manager: $SDKMANAGER"
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
 
@@ -123,16 +122,74 @@ jobs:
               print(path)
           PY
 
+      - name: Bump and commit app version
+        id: version
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          import re
+
+          path = Path("pubspec.yaml")
+          content = path.read_text()
+          match = re.search(r"(?m)^version:\s*(\d+)\.(\d+)\.(\d+)\+(\d+)\s*$", content)
+          if not match:
+              raise SystemExit("pubspec.yaml version must use MAJOR.MINOR.PATCH+BUILD")
+
+          major, minor, patch, _ = map(int, match.groups())
+          build = int(os.environ["GITHUB_RUN_NUMBER"])
+          version_name = f"{major}.{minor}.{patch}"
+          content = re.sub(
+              r"(?m)^version:\s*.*$",
+              f"version: {version_name}+{build}",
+              content,
+              count=1,
+          )
+          path.write_text(content)
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write(f"version_name={version_name}\n")
+              output.write(f"build_number={build}\n")
+              output.write(f"tag=v{version_name}+{build}\n")
+          print(f"App version: {version_name}+{build}")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pubspec.yaml
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(release): bump app version to ${{ steps.version.outputs.version_name }}+${{ steps.version.outputs.build_number }} [skip ci]"
+            git push origin HEAD:main
+          fi
+
       - name: Analyze Dart code
         run: flutter analyze
 
       - name: Build Android APK
-        run: flutter build apk --release
+        run: >
+          flutter build apk --release
+          --dart-define=APP_VERSION=${{ steps.version.outputs.version_name }}
+          --dart-define=APP_BUILD_NUMBER=${{ steps.version.outputs.build_number }}
 
-      - name: Upload APK artifact
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          APK="build/app/outputs/flutter-apk/app-release.apk"
+          TITLE="Shops Panel ${{ steps.version.outputs.version_name }} (${{ steps.version.outputs.build_number }})"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK" --clobber
+          else
+            gh release create "$TAG" "$APK"               --title "$TITLE"               --notes "نسخه خودکار برنامه پنل فروشگاه.\n\nVersion: ${{ steps.version.outputs.version_name }}\nBuild: ${{ steps.version.outputs.build_number }}"
+          fi
+
+      - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: shops-panel-android-${{ github.run_number }}
+          name: shops-panel-${{ steps.version.outputs.tag }}
           path: build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 30
