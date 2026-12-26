@@ -24,3 +24,53 @@ dev_dependencies:
   flutter_lints: ^5.0.0
 flutter:
   uses-material-design: true
+  fonts:
+    - family: Dana
+      fonts:
+        - asset: assets/11zon_dana-thin.ttf
+          weight: 100
+        - asset: assets/11zon_dana-extralight.ttf
+          weight: 200
+        - asset: assets/11zon_dana-light.ttf
+          weight: 300
+        - asset: assets/11zon_dana-regular.ttf
+          weight: 400
+        - asset: assets/11zon_dana-medium.ttf
+          weight: 500
+        - asset: assets/11zon_dana-demibold.ttf
+          weight: 600
+        - asset: assets/11zon_dana-bold.ttf
+          weight: 700
+        - asset: assets/11zon_dana-extrabold.ttf
+          weight: 800
+        - asset: assets/11zon_dana-black.ttf
+          weight: 900
+        - asset: assets/11zon_dana-thinitalic.ttf
+          weight: 100
+          style: italic
+        - asset: assets/11zon_dana-extralightitalic.ttf
+          weight: 200
+          style: italic
+        - asset: assets/11zon_dana-lightitalic.ttf
+          weight: 300
+          style: italic
+        - asset: assets/11zon_dana-regularitalic.ttf
+          weight: 400
+          style: italic
+        - asset: assets/11zon_dana-mediumitalic.ttf
+          weight: 500
+          style: italic
+        - asset: assets/11zon_dana-demibolditalic.ttf
+          weight: 600
+          style: italic
+        - asset: assets/11zon_dana-bolditalic.ttf
+          weight: 700
+          style: italic
+        - asset: assets/11zon_dana-extrabolditalic.ttf
+          weight: 800
+          style: italic
+        - asset: assets/11zon_dana-ultrabold.ttf
+          weight: 900
+        - asset: assets/11zon_dana-ultrabolditalic.ttf
+          weight: 900
+          style: italic
