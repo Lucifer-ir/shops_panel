@@ -69,6 +69,8 @@ flutter:
         - asset: assets/11zon_dana-extrabolditalic.ttf
           weight: 800
           style: italic
+    - family: DanaUltraBold
+      fonts:
         - asset: assets/11zon_dana-ultrabold.ttf
           weight: 900
         - asset: assets/11zon_dana-ultrabolditalic.ttf
