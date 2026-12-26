@@ -1,13 +1,45 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
+
 import '../../../core/theme/app_theme.dart';
 
+class _GlassSurface extends StatelessWidget {
+  const _GlassSurface({required this.child, this.padding = const EdgeInsets.all(14)});
+
+  final Widget child;
+  final EdgeInsetsGeometry padding;
+
+  @override
+  Widget build(BuildContext context) => ClipRRect(
+        borderRadius: BorderRadius.circular(18),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+          child: Container(
+            padding: padding,
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: .78),
+              borderRadius: BorderRadius.circular(18),
+              border: Border.all(
+                color: Colors.white.withValues(alpha: .92),
+                width: 1.1,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: AppTheme.ink.withValues(alpha: .035),
+                  blurRadius: 18,
+                  offset: const Offset(0, 5),
+                ),
+              ],
+            ),
+            child: child,
+          ),
+        ),
+      );
+}
+
 class PageHeading extends StatelessWidget {
-  const PageHeading({
-    super.key,
-    required this.title,
-    required this.subtitle,
-    this.action,
-  });
+  const PageHeading({super.key, required this.title, required this.subtitle, this.action});
 
   final String title;
   final String subtitle;
@@ -17,28 +49,14 @@ class PageHeading extends StatelessWidget {
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(bottom: 14),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w800,
-                      color: AppTheme.ink,
-                    ),
-                  ),
+                  Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppTheme.ink)),
                   const SizedBox(height: 3),
-                  Text(
-                    subtitle,
-                    style: const TextStyle(
-                      color: AppTheme.muted,
-                      fontSize: 11,
-                    ),
-                  ),
+                  Text(subtitle, style: const TextStyle(color: AppTheme.muted, fontSize: 11)),
                 ],
               ),
             ),
@@ -49,58 +67,35 @@ class PageHeading extends StatelessWidget {
 }
 
 class SectionCard extends StatelessWidget {
-  const SectionCard({
-    super.key,
-    required this.child,
-    this.title,
-    this.trailing,
-  });
+  const SectionCard({super.key, required this.child, this.title, this.trailing});
 
   final Widget child;
   final String? title;
   final Widget? trailing;
 
   @override
-  Widget build(BuildContext context) => Card(
-        margin: EdgeInsets.zero,
-        child: Padding(
-          padding: const EdgeInsets.all(14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (title != null)
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        title!,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 14,
-                          color: AppTheme.ink,
-                        ),
-                      ),
-                    ),
-                    if (trailing != null) trailing!,
-                  ],
-                ),
-              if (title != null) const SizedBox(height: 10),
-              child,
-            ],
-          ),
+  Widget build(BuildContext context) => _GlassSurface(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (title != null)
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(title!, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppTheme.ink)),
+                  ),
+                  if (trailing != null) trailing!,
+                ],
+              ),
+            if (title != null) const SizedBox(height: 10),
+            child,
+          ],
         ),
       );
 }
 
 class MetricCard extends StatelessWidget {
-  const MetricCard({
-    super.key,
-    required this.title,
-    required this.value,
-    required this.icon,
-    required this.color,
-    this.hint,
-  });
+  const MetricCard({super.key, required this.title, required this.value, required this.icon, required this.color, this.hint});
 
   final String title;
   final String value;
@@ -109,67 +104,39 @@ class MetricCard extends StatelessWidget {
   final String? hint;
 
   @override
-  Widget build(BuildContext context) => Card(
-        margin: EdgeInsets.zero,
-        child: Padding(
-          padding: const EdgeInsets.all(13),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(
-                      color: color.withValues(alpha: .10),
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                    child: Icon(icon, color: color, size: 19),
+  Widget build(BuildContext context) => _GlassSurface(
+        padding: const EdgeInsets.all(13),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(color: color.withValues(alpha: .10), borderRadius: BorderRadius.circular(11)),
+                  child: Icon(icon, color: color, size: 19),
+                ),
+                const Spacer(),
+                if (hint != null)
+                  Flexible(
+                    child: Text(hint!, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.end, style: const TextStyle(color: AppTheme.muted, fontSize: 9)),
                   ),
-                  const Spacer(),
-                  if (hint != null)
-                    Flexible(
-                      child: Text(
-                        hint!,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.end,
-                        style: const TextStyle(
-                          color: AppTheme.muted,
-                          fontSize: 9,
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      value,
-                      style: const TextStyle(
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                        color: AppTheme.ink,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      color: AppTheme.muted,
-                      fontSize: 11,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
+              ],
+            ),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppTheme.ink)),
+                ),
+                const SizedBox(height: 3),
+                Text(title, style: const TextStyle(color: AppTheme.muted, fontSize: 11)),
+              ],
+            ),
+          ],
         ),
       );
 }
@@ -183,18 +150,8 @@ class StatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: .1),
-          borderRadius: BorderRadius.circular(20),
-        ),
-        child: Text(
-          label,
-          style: TextStyle(
-            color: color,
-            fontSize: 10,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
+        decoration: BoxDecoration(color: color.withValues(alpha: .1), borderRadius: BorderRadius.circular(20)),
+        child: Text(label, style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.w700)),
       );
 }
 
@@ -205,13 +162,10 @@ class PageBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 16, 16, 20),
+        padding: const EdgeInsets.fromLTRB(14, 14, 14, 18),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1450),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: children,
-          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
         ),
       );
 }
