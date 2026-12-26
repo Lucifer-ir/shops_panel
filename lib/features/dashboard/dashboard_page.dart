@@ -15,7 +15,7 @@ class DashboardPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<ShopState>();
     final width = MediaQuery.sizeOf(context).width;
-    final cardWidth = width < 700 ? (width - 44) / 2 : 220.0;
+    final cardWidth = width < 700 ? (width - 36) / 2 : 220.0;
 
     return PageBody(
       children: [
@@ -37,12 +37,12 @@ class DashboardPage extends StatelessWidget {
           ),
         ),
         Wrap(
-          spacing: 12,
-          runSpacing: 12,
+          spacing: 10,
+          runSpacing: 10,
           children: [
             SizedBox(
               width: cardWidth,
-              height: 124,
+              height: 112,
               child: const MetricCard(
                 title: 'فروش امروز',
                 value: '۱۲,۸۵۰,۰۰۰',
@@ -85,7 +85,7 @@ class DashboardPage extends StatelessWidget {
             ),
           ],
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 10),
         LayoutBuilder(
           builder: (context, constraints) {
             final chart = SectionCard(
@@ -95,7 +95,7 @@ class DashboardPage extends StatelessWidget {
                 style: TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 10),
               ),
               child: SizedBox(
-                height: 190,
+                height: 172,
                 child: LineChart(
                   LineChartData(
                     minY: 0,
@@ -177,7 +177,7 @@ class DashboardPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(flex: 3, child: chart),
-                  const SizedBox(width: 12),
+                  const SizedBox(width: 10),
                   Expanded(flex: 2, child: stock),
                 ],
               );
@@ -186,7 +186,7 @@ class DashboardPage extends StatelessWidget {
             return Column(
               children: [
                 chart,
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 stock,
               ],
             );
