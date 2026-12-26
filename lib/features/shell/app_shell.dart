@@ -10,6 +10,7 @@ import '../dashboard/dashboard_page.dart';
 import '../finance/finance_page.dart';
 import '../inventory/inventory_page.dart';
 import '../marketing/marketing_page.dart';
+import '../notifications/notifications_page.dart';
 import '../orders/orders_page.dart';
 import '../products/products_page.dart';
 import '../settings/settings_page.dart';
@@ -28,12 +29,12 @@ class _AppShellState extends State<AppShell> {
   final pages = const [
     DashboardPage(), ProductsPage(), OrdersPage(), InventoryPage(),
     ShippingPage(), FinancePage(), CustomersPage(), MarketingPage(),
-    SettingsPage(),
+    SettingsPage(), NotificationsPage(),
   ];
 
   final labels = const [
     'نمای کلی', 'محصولات', 'سفارش‌ها', 'موجودی انبار', 'روش‌های ارسال',
-    'مالی و تسویه', 'مشتریان', 'تخفیف‌ها', 'تنظیمات',
+    'مالی و تسویه', 'مشتریان', 'تخفیف‌ها', 'تنظیمات', 'اعلان‌ها',
   ];
 
   final icons = const [
@@ -41,6 +42,7 @@ class _AppShellState extends State<AppShell> {
     Icons.shopping_bag_outlined, Icons.warehouse_outlined,
     Icons.local_shipping_outlined, Icons.account_balance_wallet_outlined,
     Icons.people_alt_outlined, Icons.sell_outlined, Icons.settings_outlined,
+    Icons.notifications_none_rounded,
   ];
 
   @override
@@ -249,40 +251,65 @@ class _AppShellState extends State<AppShell> {
   }
 
   Widget _topbar() => Container(
-        height: 62,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          border: Border(bottom: BorderSide(color: AppTheme.border)),
+        height: 68,
+        padding: const EdgeInsets.symmetric(horizontal: 15),
+        decoration: BoxDecoration(
+          color: Colors.white.withValues(alpha: .94),
+          border: const Border(bottom: BorderSide(color: AppTheme.border, width: .7)),
+          boxShadow: [BoxShadow(color: AppTheme.ink.withValues(alpha: .025), blurRadius: 14, offset: const Offset(0, 3))],
         ),
         child: Row(
           children: [
-            if (MediaQuery.sizeOf(context).width < 1000) const _Brand(),
+            const _Brand(),
             const Spacer(),
-            IconButton(
-              visualDensity: VisualDensity.compact,
-              onPressed: () {},
-              icon: const Icon(Icons.notifications_none_rounded, size: 21),
+            _HeaderAction(
+              tooltip: 'اعلان‌ها',
+              icon: Icons.notifications_none_rounded,
+              badge: true,
+              onTap: () => setState(() => selected = 9),
             ),
-            const SizedBox(width: 6),
-            const CircleAvatar(
-              radius: 18,
-              backgroundColor: Color(0xFFEAF4FC),
-              child: Icon(Icons.storefront_outlined, color: AppTheme.primary, size: 19),
+            const SizedBox(width: 9),
+            Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: () => setState(() => selected = 8),
+                borderRadius: BorderRadius.circular(15),
+                child: Container(
+                  padding: const EdgeInsetsDirectional.fromSTEB(7, 5, 10, 5),
+                  decoration: BoxDecoration(
+                    color: AppTheme.primary.withValues(alpha: .055),
+                    borderRadius: BorderRadius.circular(15),
+                    border: Border.all(color: AppTheme.primary.withValues(alpha: .08)),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const CircleAvatar(
+                        radius: 17,
+                        backgroundColor: Color(0xFFE2F1FA),
+                        child: Icon(Icons.person_rounded, color: AppTheme.primary, size: 19),
+                      ),
+                      const SizedBox(width: 7),
+                      const Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text('مدیر فروشگاه', style: TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w800, fontSize: 10, color: AppTheme.ink)),
+                          SizedBox(height: 1),
+                          Text('حساب کاربری', style: TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 8)),
+                        ],
+                      ),
+                      const SizedBox(width: 5),
+                      const Icon(Icons.keyboard_arrow_down_rounded, size: 16, color: AppTheme.muted),
+                    ],
+                  ),
+                ),
+              ),
             ),
-            const SizedBox(width: 8),
-            const Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('بیموکالا', style: TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w700, fontSize: 12)),
-                Text('مدیر فروشگاه', style: TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 10)),
-              ],
-            ),
-            const SizedBox(width: 4),
           ],
         ),
       );
+
 }
 
 class _Brand extends StatelessWidget {
@@ -296,5 +323,50 @@ class _Brand extends StatelessWidget {
           SizedBox(width: 7),
           Text('بیموکالا', style: TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w800, fontSize: 16, color: AppTheme.ink)),
         ],
+      );
+}
+
+class _HeaderAction extends StatelessWidget {
+  const _HeaderAction({required this.tooltip, required this.icon, required this.onTap, this.badge = false});
+  final String tooltip;
+  final IconData icon;
+  final VoidCallback onTap;
+  final bool badge;
+
+  @override
+  Widget build(BuildContext context) => Tooltip(
+        message: tooltip,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            borderRadius: BorderRadius.circular(13),
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: AppTheme.canvas,
+                borderRadius: BorderRadius.circular(13),
+                border: Border.all(color: Colors.white, width: 1.2),
+              ),
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Icon(icon, size: 21, color: AppTheme.ink),
+                  if (badge)
+                    Positioned(
+                      top: 7,
+                      right: 8,
+                      child: Container(
+                        width: 7,
+                        height: 7,
+                        decoration: BoxDecoration(color: AppTheme.red, shape: BoxShape.circle, border: Border.all(color: Colors.white, width: 1)),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
       );
 }
