@@ -66,48 +66,6 @@ class DashboardPage extends StatelessWidget {
           ),
         ),
         LayoutBuilder(
-          builder: (context, constraints) {
-            const gap = 10.0;
-            final columns = constraints.maxWidth < 310 ? 1 : 2;
-            final cardWidth = columns == 1
-                ? constraints.maxWidth
-                : (constraints.maxWidth - gap) / 2;
-            return Wrap(
-              spacing: gap,
-              runSpacing: gap,
-              children: [
-                for (final metric in metrics)
-                  SizedBox(
-                    width: cardWidth,
-                    height: 104,
-                    child: metric,
-                  ),
-              ],
-            );
-          },
-        ),
-        const SizedBox(height: 12),
-
-          builder: (context, constraints) {
-            final columns = constraints.maxWidth < 390 ? 1 : 2;
-            final gap = 10.0;
-            final cardWidth = columns == 1
-                ? constraints.maxWidth
-                : (constraints.maxWidth - gap) / 2;
-            return Wrap(
-              spacing: gap,
-              runSpacing: gap,
-              children: [
-                for (final metric in metrics)
-                  SizedBox(
-                    width: cardWidth,
-                    height: 116,
-                    child: metric,
-                  ),
-              ],
-            );
-          },
-        ),
         const SizedBox(height: 12),
         SectionCard(
           title: 'روند فروش',
