@@ -14,8 +14,37 @@ class DashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<ShopState>();
-    final width = MediaQuery.sizeOf(context).width;
-    final cardWidth = width < 700 ? (width - 36) / 2 : 220.0;
+    final screenWidth = MediaQuery.sizeOf(context).width;
+
+    final metrics = <Widget>[
+      MetricCard(
+        title: 'فروش امروز',
+        value: '۱۲,۸۵۰,۰۰۰',
+        icon: Icons.trending_up_rounded,
+        color: AppTheme.green,
+        hint: '↑ ۱۲٪',
+      ),
+      MetricCard(
+        title: 'سفارش‌های جدید',
+        value: persianDigits(state.pendingOrders),
+        icon: Icons.shopping_bag_outlined,
+        color: AppTheme.primary,
+        hint: 'نیازمند بررسی',
+      ),
+      MetricCard(
+        title: 'کل محصولات',
+        value: persianDigits(state.productCount),
+        icon: Icons.inventory_2_outlined,
+        color: const Color(0xFF8A6BE8),
+      ),
+      MetricCard(
+        title: 'موجودی کل',
+        value: persianDigits(state.totalStock),
+        icon: Icons.warehouse_outlined,
+        color: AppTheme.orange,
+        hint: 'واحد کالا',
+      ),
+    ];
 
     return PageBody(
       children: [
@@ -25,174 +54,153 @@ class DashboardPage extends StatelessWidget {
           action: IconButton(
             tooltip: 'مشاهده فروشگاه',
             onPressed: () {},
-            icon: const Icon(Icons.open_in_new, size: 19),
+            icon: const Icon(Icons.open_in_new_rounded, size: 18),
             style: IconButton.styleFrom(
-              backgroundColor: Colors.white,
+              backgroundColor: Colors.white.withValues(alpha: .62),
               foregroundColor: AppTheme.primary,
-              side: const BorderSide(color: AppTheme.border),
+              side: BorderSide(color: Colors.white.withValues(alpha: .9)),
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
               ),
             ),
           ),
         ),
-        Wrap(
-          spacing: 10,
-          runSpacing: 10,
-          children: [
-            SizedBox(
-              width: cardWidth,
-              height: 112,
-              child: const MetricCard(
-                title: 'فروش امروز',
-                value: '۱۲,۸۵۰,۰۰۰',
-                icon: Icons.trending_up_rounded,
-                color: AppTheme.green,
-                hint: '↑ ۱۲٪',
-              ),
-            ),
-            SizedBox(
-              width: cardWidth,
-              height: 124,
-              child: MetricCard(
-                title: 'سفارش‌های جدید',
-                value: persianDigits(state.pendingOrders),
-                icon: Icons.shopping_bag_outlined,
-                color: AppTheme.primary,
-                hint: 'نیازمند بررسی',
-              ),
-            ),
-            SizedBox(
-              width: cardWidth,
-              height: 124,
-              child: MetricCard(
-                title: 'کل محصولات',
-                value: persianDigits(state.productCount),
-                icon: Icons.inventory_2_outlined,
-                color: const Color(0xFF8A6BE8),
-              ),
-            ),
-            SizedBox(
-              width: cardWidth,
-              height: 124,
-              child: MetricCard(
-                title: 'موجودی کل',
-                value: persianDigits(state.totalStock),
-                icon: Icons.warehouse_outlined,
-                color: AppTheme.orange,
-                hint: 'واحد کالا',
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 10),
         LayoutBuilder(
           builder: (context, constraints) {
-            final chart = SectionCard(
-              title: 'روند فروش',
-              trailing: const Text(
-                '۷ روز اخیر',
-                style: TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 10),
-              ),
-              child: SizedBox(
-                height: 172,
-                child: LineChart(
-                  LineChartData(
-                    minY: 0,
-                    gridData: FlGridData(
-                      show: true,
-                      drawVerticalLine: false,
-                      horizontalInterval: 2,
-                      getDrawingHorizontalLine: (_) => const FlLine(
-                        color: AppTheme.border,
-                        strokeWidth: 1,
-                        dashArray: [4, 4],
-                      ),
-                    ),
-                    titlesData: const FlTitlesData(
-                      topTitles: AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
-                      ),
-                      rightTitles: AxisTitles(
-                        sideTitles: SideTitles(showTitles: false),
-                      ),
-                      leftTitles: AxisTitles(
-                        sideTitles: SideTitles(
-                          showTitles: true,
-                          reservedSize: 26,
-                          getTitlesWidget: _chartLabel,
-                        ),
-                      ),
-                      bottomTitles: AxisTitles(
-                        sideTitles: SideTitles(
-                          showTitles: true,
-                          reservedSize: 24,
-                          getTitlesWidget: _chartLabel,
-                        ),
-                      ),
-                    ),
-                    borderData: FlBorderData(show: false),
-                    lineBarsData: [
-                      LineChartBarData(
-                        isCurved: true,
-                        curveSmoothness: .25,
-                        barWidth: 2.5,
-                        color: AppTheme.primary,
-                        dotData: const FlDotData(show: false),
-                        belowBarData: BarAreaData(
-                          show: true,
-                          color: AppTheme.primary.withValues(alpha: .07),
-                        ),
-                        spots: const [
-                          FlSpot(0, 2),
-                          FlSpot(1, 3.8),
-                          FlSpot(2, 3.1),
-                          FlSpot(3, 5.4),
-                          FlSpot(4, 4.7),
-                          FlSpot(5, 6.8),
-                          FlSpot(6, 6.1),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            );
-
-            final stock = SectionCard(
-              title: 'وضعیت موجودی',
-              child: Column(
-                children: [
-                  _stockRow('موجود', state.totalStock, AppTheme.green),
-                  const Divider(height: 14, color: AppTheme.border),
-                  _stockRow('رو به اتمام', state.lowStock, AppTheme.orange),
-                  const Divider(height: 14, color: AppTheme.border),
-                  _stockRow('ناموجود', state.outOfStock, AppTheme.red),
-                ],
-              ),
-            );
-
-            if (constraints.maxWidth >= 850) {
-              return Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(flex: 3, child: chart),
-                  const SizedBox(width: 10),
-                  Expanded(flex: 2, child: stock),
-                ],
-              );
-            }
-
-            return Column(
+            final columns = constraints.maxWidth < 390 ? 1 : 2;
+            final gap = 10.0;
+            final cardWidth = columns == 1
+                ? constraints.maxWidth
+                : (constraints.maxWidth - gap) / 2;
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
               children: [
-                chart,
-                const SizedBox(height: 10),
-                stock,
+                for (final metric in metrics)
+                  SizedBox(
+                    width: cardWidth,
+                    height: 116,
+                    child: metric,
+                  ),
               ],
             );
           },
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
+        SectionCard(
+          title: 'روند فروش',
+          trailing: const Text(
+            '۷ روز اخیر',
+            style: TextStyle(
+              fontFamily: 'Dana',
+              color: AppTheme.muted,
+              fontSize: 10,
+            ),
+          ),
+          child: SizedBox(
+            height: screenWidth < 380 ? 174 : 190,
+            child: LineChart(
+              LineChartData(
+                minX: 0,
+                maxX: 6,
+                minY: 0,
+                maxY: 8,
+                clipData: const FlClipData.all(),
+                gridData: FlGridData(
+                  show: true,
+                  drawVerticalLine: false,
+                  horizontalInterval: 2,
+                  getDrawingHorizontalLine: (_) => FlLine(
+                    color: AppTheme.ink.withValues(alpha: .075),
+                    strokeWidth: 1,
+                    dashArray: [4, 5],
+                  ),
+                ),
+                titlesData: FlTitlesData(
+                  topTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  rightTitles: const AxisTitles(
+                    sideTitles: SideTitles(showTitles: false),
+                  ),
+                  leftTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      reservedSize: 24,
+                      interval: 2,
+                      getTitlesWidget: _chartLabel,
+                    ),
+                  ),
+                  bottomTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      reservedSize: 23,
+                      interval: 1,
+                      getTitlesWidget: _chartLabel,
+                    ),
+                  ),
+                ),
+                borderData: FlBorderData(show: false),
+                lineTouchData: LineTouchData(
+                  handleBuiltInTouches: true,
+                  touchTooltipData: LineTouchTooltipData(
+                    getTooltipItems: (spots) => spots
+                        .map(
+                          (spot) => LineTooltipItem(
+                            persianDigits(spot.y.toStringAsFixed(1)),
+                            const TextStyle(
+                              fontFamily: 'Dana',
+                              color: Colors.white,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        )
+                        .toList(),
+                  ),
+                ),
+                lineBarsData: [
+                  LineChartBarData(
+                    isCurved: true,
+                    curveSmoothness: .22,
+                    barWidth: 2.8,
+                    color: AppTheme.primary,
+                    dotData: const FlDotData(show: false),
+                    belowBarData: BarAreaData(
+                      show: true,
+                      color: AppTheme.primary.withValues(alpha: .075),
+                    ),
+                    spots: const [
+                      FlSpot(0, 2),
+                      FlSpot(1, 3.8),
+                      FlSpot(2, 3.1),
+                      FlSpot(3, 5.4),
+                      FlSpot(4, 4.7),
+                      FlSpot(5, 6.8),
+                      FlSpot(6, 6.1),
+                    ],
+                  ),
+                ],
+              ),
+              duration: const Duration(milliseconds: 450),
+              curve: Curves.easeOutCubic,
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        SectionCard(
+          title: 'وضعیت موجودی',
+          child: Column(
+            children: [
+              _stockRow('موجود', state.totalStock, AppTheme.green),
+              const Divider(height: 13, color: AppTheme.border),
+              _stockRow('رو به اتمام', state.lowStock, AppTheme.orange),
+              const Divider(height: 13, color: AppTheme.border),
+              _stockRow('ناموجود', state.outOfStock, AppTheme.red),
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
         SectionCard(
           title: 'سفارش‌های اخیر',
           trailing: TextButton(
@@ -201,30 +209,63 @@ class DashboardPage extends StatelessWidget {
             ),
             style: TextButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 8),
-              minimumSize: const Size(0, 32),
+              minimumSize: const Size(0, 30),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            child: const Text('همه سفارش‌ها'),
+            child: const Text(
+              'همه سفارش‌ها',
+              style: TextStyle(fontFamily: 'Dana', fontSize: 11),
+            ),
           ),
           child: Column(
-            children: state.orders.take(4).map((order) {
-              return ListTile(
-                dense: true,
-                contentPadding: EdgeInsets.zero,
-                title: Text(
-                  order.id,
-                  style: const TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w700),
+            children: [
+              for (final order in state.orders.take(4))
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              order.id,
+                              style: const TextStyle(
+                                fontFamily: 'Dana',
+                                fontWeight: FontWeight.w800,
+                                fontSize: 12,
+                                color: AppTheme.ink,
+                              ),
+                            ),
+                            const SizedBox(height: 3),
+                            Text(
+                              '${order.customer} • ${order.date}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontFamily: 'Dana',
+                                fontSize: 10,
+                                color: AppTheme.muted,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        moneyLabel(order.total),
+                        textDirection: TextDirection.rtl,
+                        style: const TextStyle(
+                          fontFamily: 'Dana',
+                          fontWeight: FontWeight.w700,
+                          fontSize: 11,
+                          color: AppTheme.ink,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                subtitle: Text(
-                  '${order.customer} • ${order.date}',
-                  style: const TextStyle(fontFamily: 'Dana', fontSize: 11),
-                ),
-                trailing: Text(
-                  moneyLabel(order.total),
-                  style: const TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w700),
-                ),
-              );
-            }).toList(),
+            ],
           ),
         ),
       ],
@@ -233,14 +274,19 @@ class DashboardPage extends StatelessWidget {
 }
 
 Widget _chartLabel(double value, TitleMeta meta) {
-  final label = value == value.roundToDouble()
-      ? persianDigits(value.toInt())
-      : persianDigits(value.toStringAsFixed(1));
-  return Padding(
-    padding: const EdgeInsets.only(top: 4),
+  final label = meta.axisSide == AxisSide.bottom
+      ? persianDigits(value.toInt() + 1)
+      : persianDigits(value.toInt());
+  return SideTitleWidget(
+    meta: meta,
+    space: 5,
     child: Text(
       label,
-      style: const TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 9),
+      style: const TextStyle(
+        fontFamily: 'Dana',
+        color: AppTheme.muted,
+        fontSize: 9,
+      ),
     ),
   );
 }
@@ -248,20 +294,30 @@ Widget _chartLabel(double value, TitleMeta meta) {
 Widget _stockRow(String label, int count, Color color) => Row(
       children: [
         Container(
-          width: 8,
-          height: 8,
+          width: 7,
+          height: 7,
           decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         ),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(label, style: const TextStyle(fontFamily: 'Dana', fontSize: 12)),
+          child: Text(
+            label,
+            style: const TextStyle(
+              fontFamily: 'Dana',
+              fontSize: 11,
+              color: AppTheme.ink,
+            ),
+          ),
         ),
         Text(
           persianDigits(count),
-          style: const TextStyle(fontFamily: 'Dana', 
+          style: const TextStyle(
+            fontFamily: 'Dana',
             fontWeight: FontWeight.bold,
             fontSize: 12,
+            color: AppTheme.ink,
           ),
         ),
       ],
     );
+}
