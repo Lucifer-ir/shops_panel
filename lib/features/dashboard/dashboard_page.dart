@@ -277,9 +277,11 @@ Widget _chartLabel(double value, TitleMeta meta) {
   final label = meta.axisSide == AxisSide.bottom
       ? persianDigits(value.toInt() + 1)
       : persianDigits(value.toInt());
-  return SideTitleWidget(
-    meta: meta,
-    space: 5,
+  return Padding(
+    padding: EdgeInsets.only(
+      top: meta.axisSide == AxisSide.bottom ? 5 : 0,
+      right: meta.axisSide == AxisSide.left ? 3 : 0,
+    ),
     child: Text(
       label,
       style: const TextStyle(
