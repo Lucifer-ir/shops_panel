@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: android-build-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -152,6 +152,9 @@ jobs:
               output.write(f"version_name={version_name}\n")
               output.write(f"build_number={build}\n")
               output.write(f"tag=v{version_name}+{build}\n")
+          with open(os.environ["GITHUB_ENV"], "a") as env_file:
+              env_file.write(f"VERSION_NAME={version_name}\n")
+              env_file.write(f"BUILD_NUMBER={build}\n")
           print(f"App version: {version_name}+{build}")
           PY
 
@@ -159,7 +162,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add pubspec.yaml
           if ! git diff --cached --quiet; then
-            git commit -m "chore(release): bump app version to ${{ steps.version.outputs.version_name }}+${{ steps.version.outputs.build_number }} [skip ci]"
+            git commit -m "chore(release): bump app version to ${VERSION_NAME}+${BUILD_NUMBER} [skip ci]"
             git push origin HEAD:main
           fi
 
