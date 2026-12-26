@@ -27,52 +27,55 @@ flutter:
   fonts:
     - family: Dana
       fonts:
-        - asset: assets/11zon_dana-thin.ttf
+        - asset: assets/generated_dana/11zon_dana-thin.ttf
           weight: 100
-        - asset: assets/11zon_dana-extralight.ttf
+        - asset: assets/generated_dana/11zon_dana-extralight.ttf
           weight: 200
-        - asset: assets/11zon_dana-light.ttf
+        - asset: assets/generated_dana/11zon_dana-light.ttf
           weight: 300
-        - asset: assets/11zon_dana-regular.ttf
+        - asset: assets/generated_dana/11zon_dana-regular.ttf
           weight: 400
-        - asset: assets/11zon_dana-medium.ttf
+        - asset: assets/generated_dana/11zon_dana-medium.ttf
           weight: 500
-        - asset: assets/11zon_dana-demibold.ttf
+        - asset: assets/generated_dana/11zon_dana-demibold.ttf
           weight: 600
-        - asset: assets/11zon_dana-bold.ttf
+        - asset: assets/generated_dana/11zon_dana-bold.ttf
           weight: 700
-        - asset: assets/11zon_dana-extrabold.ttf
+        - asset: assets/generated_dana/11zon_dana-extrabold.ttf
           weight: 800
-        - asset: assets/11zon_dana-black.ttf
+        - asset: assets/generated_dana/11zon_dana-black.ttf
           weight: 900
-        - asset: assets/11zon_dana-thinitalic.ttf
+        - asset: assets/generated_dana/11zon_dana-thinitalic.ttf
           weight: 100
           style: italic
-        - asset: assets/11zon_dana-extralightitalic.ttf
+        - asset: assets/generated_dana/11zon_dana-extralightitalic.ttf
           weight: 200
           style: italic
-        - asset: assets/11zon_dana-lightitalic.ttf
+        - asset: assets/generated_dana/11zon_dana-lightitalic.ttf
           weight: 300
           style: italic
-        - asset: assets/11zon_dana-regularitalic.ttf
+        - asset: assets/generated_dana/11zon_dana-regularitalic.ttf
           weight: 400
           style: italic
-        - asset: assets/11zon_dana-mediumitalic.ttf
+        - asset: assets/generated_dana/11zon_dana-mediumitalic.ttf
           weight: 500
           style: italic
-        - asset: assets/11zon_dana-demibolditalic.ttf
+        - asset: assets/generated_dana/11zon_dana-demibolditalic.ttf
           weight: 600
           style: italic
-        - asset: assets/11zon_dana-bolditalic.ttf
+        - asset: assets/generated_dana/11zon_dana-bolditalic.ttf
           weight: 700
           style: italic
-        - asset: assets/11zon_dana-extrabolditalic.ttf
+        - asset: assets/generated_dana/11zon_dana-extrabolditalic.ttf
           weight: 800
+          style: italic
+        - asset: assets/generated_dana/11zon_dana-blackitalic.ttf
+          weight: 900
           style: italic
     - family: DanaUltraBold
       fonts:
-        - asset: assets/11zon_dana-ultrabold.ttf
+        - asset: assets/generated_dana/11zon_dana-ultrabold.ttf
           weight: 900
-        - asset: assets/11zon_dana-ultrabolditalic.ttf
+        - asset: assets/generated_dana/11zon_dana-ultrabolditalic.ttf
           weight: 900
           style: italic
