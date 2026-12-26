@@ -14,15 +14,15 @@ class ShopsPanelApp extends StatelessWidget {
         builder: (context, child) {
           final inheritedTheme = Theme.of(context);
           final appTheme = inheritedTheme.copyWith(
-            textTheme: inheritedTheme.textTheme.apply(fontFamily: 'ShopsDana'),
+            textTheme: inheritedTheme.textTheme.apply(fontFamily: 'Dana'),
             primaryTextTheme:
-                inheritedTheme.primaryTextTheme.apply(fontFamily: 'ShopsDana'),
+                inheritedTheme.primaryTextTheme.apply(fontFamily: 'Dana'),
           );
           return Theme(
             data: appTheme,
             child: DefaultTextStyle(
               style: const TextStyle(
-                fontFamily: 'ShopsDana',
+                fontFamily: 'Dana',
                 package: null,
               ),
               child: child ?? const SizedBox.shrink(),
