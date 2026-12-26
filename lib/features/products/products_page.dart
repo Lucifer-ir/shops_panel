@@ -543,6 +543,7 @@ Future<void> _openProductForm(BuildContext context, [ShopProduct? product]) asyn
   final price = TextEditingController(text: product?.price.toString() ?? '');
   final stock = TextEditingController(text: product?.stock.toString() ?? '');
   String category = product?.category ?? 'دیجیتال';
+  bool categoryExpanded = false;
 
   await showModalBottomSheet<void>(
     context: context,
@@ -574,13 +575,70 @@ Future<void> _openProductForm(BuildContext context, [ShopProduct? product]) asyn
                 ],
               ),
               const SizedBox(height: 9),
-              DropdownButtonFormField<String>(
-                initialValue: category,
-                decoration: const InputDecoration(labelText: 'دسته‌بندی', prefixIcon: Icon(Icons.category_outlined)),
-                items: ['دیجیتال', 'مد و پوشاک', 'خانه', 'ورزش', 'زیبایی', 'سایر']
-                    .map((item) => DropdownMenuItem(value: item, child: Text(item, style: const TextStyle(fontFamily: 'Dana', fontSize: 12))))
-                    .toList(),
-                onChanged: (value) => setSheetState(() => category = value ?? category),
+              // Inline animated category selector: avoids Flutter's full-width
+              // modal dropdown route on Android and keeps the form context visible.
+              InkWell(
+                borderRadius: BorderRadius.circular(13),
+                onTap: () => setSheetState(() => categoryExpanded = !categoryExpanded),
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  curve: Curves.easeOutCubic,
+                  padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: .72),
+                    borderRadius: BorderRadius.circular(13),
+                    border: Border.all(
+                      color: categoryExpanded
+                          ? AppTheme.primary.withValues(alpha: .42)
+                          : AppTheme.border,
+                    ),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.category_outlined, size: 19, color: AppTheme.primary),
+                      const SizedBox(width: 10),
+                      const Expanded(
+                        child: Text('دسته‌بندی محصول', style: TextStyle(
+                          fontFamily: 'Dana', fontSize: 10, color: AppTheme.muted,
+                        )),
+                      ),
+                      Text(category, style: const TextStyle(
+                        fontFamily: 'Dana', fontSize: 12, fontWeight: FontWeight.w700,
+                        color: AppTheme.ink,
+                      )),
+                      const SizedBox(width: 7),
+                      AnimatedRotation(
+                        turns: categoryExpanded ? .5 : 0,
+                        duration: const Duration(milliseconds: 220),
+                        child: const Icon(Icons.keyboard_arrow_down_rounded, color: AppTheme.muted),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 260),
+                curve: Curves.easeOutCubic,
+                alignment: Alignment.topCenter,
+                child: categoryExpanded
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: 9),
+                        child: Wrap(
+                          spacing: 7,
+                          runSpacing: 7,
+                          children: ['دیجیتال', 'مد و پوشاک', 'خانه', 'ورزش', 'زیبایی', 'سایر']
+                              .map((item) => _FilterChip(
+                                    label: item,
+                                    selected: category == item,
+                                    onTap: () => setSheetState(() {
+                                      category = item;
+                                      categoryExpanded = false;
+                                    }),
+                                  ))
+                              .toList(),
+                        ),
+                      )
+                    : const SizedBox(width: double.infinity),
               ),
               const SizedBox(height: 16),
               Row(
