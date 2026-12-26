@@ -54,9 +54,9 @@ class PageHeading extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(title, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppTheme.ink)),
+                  Text(title, style: const TextStyle(fontFamily: 'Dana', fontSize: 20, fontWeight: FontWeight.w800, color: AppTheme.ink)),
                   const SizedBox(height: 3),
-                  Text(subtitle, style: const TextStyle(color: AppTheme.muted, fontSize: 11)),
+                  Text(subtitle, style: const TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 11)),
                 ],
               ),
             ),
@@ -82,7 +82,7 @@ class SectionCard extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text(title!, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14, color: AppTheme.ink)),
+                    child: Text(title!, style: const TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.w700, fontSize: 14, color: AppTheme.ink)),
                   ),
                   if (trailing != null) trailing!,
                 ],
@@ -120,7 +120,7 @@ class MetricCard extends StatelessWidget {
                 const Spacer(),
                 if (hint != null)
                   Flexible(
-                    child: Text(hint!, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.end, style: const TextStyle(color: AppTheme.muted, fontSize: 9)),
+                    child: Text(hint!, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.end, style: const TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 9)),
                   ),
               ],
             ),
@@ -130,10 +130,10 @@ class MetricCard extends StatelessWidget {
                 FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: Alignment.centerRight,
-                  child: Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: AppTheme.ink)),
+                  child: Text(value, style: const TextStyle(fontFamily: 'Dana', fontSize: 20, fontWeight: FontWeight.w800, color: AppTheme.ink)),
                 ),
                 const SizedBox(height: 3),
-                Text(title, style: const TextStyle(color: AppTheme.muted, fontSize: 11)),
+                Text(title, style: const TextStyle(fontFamily: 'Dana', color: AppTheme.muted, fontSize: 11)),
               ],
             ),
           ],
@@ -151,7 +151,7 @@ class StatusPill extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
         decoration: BoxDecoration(color: color.withValues(alpha: .1), borderRadius: BorderRadius.circular(20)),
-        child: Text(label, style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.w700)),
+        child: Text(label, style: TextStyle(fontFamily: 'Dana', color: color, fontSize: 10, fontWeight: FontWeight.w700)),
       );
 }
 
