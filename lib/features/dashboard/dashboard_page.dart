@@ -56,7 +56,7 @@ class DashboardPage extends StatelessWidget {
               height: 124,
               child: MetricCard(
                 title: 'سفارش‌های جدید',
-                value: '${state.pendingOrders}',
+                value: persianDigits(state.pendingOrders),
                 icon: Icons.shopping_bag_outlined,
                 color: AppTheme.primary,
                 hint: 'نیازمند بررسی',
@@ -67,7 +67,7 @@ class DashboardPage extends StatelessWidget {
               height: 124,
               child: MetricCard(
                 title: 'کل محصولات',
-                value: '${state.productCount}',
+                value: persianDigits(state.productCount),
                 icon: Icons.inventory_2_outlined,
                 color: const Color(0xFF8A6BE8),
               ),
@@ -77,7 +77,7 @@ class DashboardPage extends StatelessWidget {
               height: 124,
               child: MetricCard(
                 title: 'موجودی کل',
-                value: '${state.totalStock}',
+                value: persianDigits(state.totalStock),
                 icon: Icons.warehouse_outlined,
                 color: AppTheme.orange,
                 hint: 'واحد کالا',
@@ -234,8 +234,8 @@ class DashboardPage extends StatelessWidget {
 
 Widget _chartLabel(double value, TitleMeta meta) {
   final label = value == value.roundToDouble()
-      ? value.toInt().toString()
-      : value.toStringAsFixed(1);
+      ? persianDigits(value.toInt())
+      : persianDigits(value.toStringAsFixed(1));
   return Padding(
     padding: const EdgeInsets.only(top: 4),
     child: Text(
@@ -257,7 +257,7 @@ Widget _stockRow(String label, int count, Color color) => Row(
           child: Text(label, style: const TextStyle(fontSize: 12)),
         ),
         Text(
-          '$count',
+          persianDigits(count),
           style: const TextStyle(
             fontWeight: FontWeight.bold,
             fontSize: 12,
