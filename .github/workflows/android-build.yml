@@ -90,8 +90,9 @@ jobs:
 
       - name: Convert Dana WOFF2 files to real TTF fonts
         run: |
-          python3 -m pip install --user fonttools brotli
-          python3 tools/prepare_fonts.py
+          python3 -m venv .font-tools
+          .font-tools/bin/pip install fonttools brotli
+          .font-tools/bin/python tools/prepare_fonts.py
 
       - name: Resolve packages
         run: flutter pub get
