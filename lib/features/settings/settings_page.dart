@@ -18,6 +18,7 @@ class _SettingsPageState extends State<SettingsPage> {
   final _phone = TextEditingController(text: '۰۹۱۲۱۲۳۴۵۶۷');
   final _email = TextEditingController(text: 'admin@bimokala.com');
   final _store = TextEditingController(text: 'بیموکالا');
+  final _sellerId = TextEditingController(text: 'SH-SELLER-001');
   final _address = TextEditingController(text: 'تهران، ایران');
   bool _editing = false;
   bool _obscure = true;
@@ -28,6 +29,7 @@ class _SettingsPageState extends State<SettingsPage> {
     _phone.dispose();
     _email.dispose();
     _store.dispose();
+    _sellerId.dispose();
     _address.dispose();
     super.dispose();
   }
@@ -78,7 +80,7 @@ class _SettingsPageState extends State<SettingsPage> {
             child: Column(
               children: [
                 _ProfileField(label: 'نام فروشگاه', controller: _store, icon: Icons.storefront_outlined, editing: _editing),
-                _ProfileField(label: 'شناسه فروشنده', controller: TextEditingController(text: 'SH-SELLER-001'), icon: Icons.badge_outlined, editing: false),
+                _ProfileField(label: 'شناسه فروشنده', controller: _sellerId, icon: Icons.badge_outlined, editing: false),
                 _ProfileField(label: 'نشانی فروشگاه', controller: _address, icon: Icons.location_on_outlined, editing: _editing),
               ],
             ),
