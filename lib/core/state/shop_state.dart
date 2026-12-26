@@ -3,14 +3,14 @@ import '../models/shop_models.dart';
 
 class ShopState extends ChangeNotifier {
   final List<ShopProduct> _products = [
-    ShopProduct(id:'P-1001',name:'هدفون بی‌سیم مدل Air Pro',sku:'AIR-120',price:2450000,stock:18,category:'دیجیتال'),
+    const ShopProduct(id:'P-1001',name:'هدفون بی‌سیم مدل Air Pro',sku:'AIR-120',price:2450000,stock:18,category:'دیجیتال'),
     ShopProduct(id:'P-1002',name:'ساعت هوشمند اسپرت',sku:'WCH-220',price:3890000,stock:7,category:'دیجیتال'),
     ShopProduct(id:'P-1003',name:'کوله‌پشتی روزمره',sku:'BAG-310',price:1250000,stock:0,category:'مد و پوشاک'),
     ShopProduct(id:'P-1004',name:'چراغ مطالعه LED',sku:'HOM-440',price:780000,stock:32,category:'خانه'),
     ShopProduct(id:'P-1005',name:'قمقمه استیل',sku:'SPT-510',price:520000,stock:4,category:'ورزش'),
   ];
   final List<ShopOrder> _orders = [
-    ShopOrder(id:'SH-2058',customer:'نگار محمدی',date:'۱۴۰۵/۱۰/۰۵',total:4250000,items:2,status:OrderStatus.pending,shipping:'پست پیشتاز'),
+    const ShopOrder(id:'SH-2058',customer:'نگار محمدی',date:'۱۴۰۵/۱۰/۰۵',total:4250000,items:2,status:OrderStatus.pending,shipping:'پست پیشتاز'),
     ShopOrder(id:'SH-2057',customer:'علی رضایی',date:'۱۴۰۵/۱۰/۰۵',total:2450000,items:1,status:OrderStatus.processing,shipping:'تیپاکس'),
     ShopOrder(id:'SH-2056',customer:'سارا کریمی',date:'۱۴۰۵/۱۰/۰۴',total:1770000,items:3,status:OrderStatus.shipped,shipping:'پست پیشتاز'),
     ShopOrder(id:'SH-2055',customer:'مهدی احمدی',date:'۱۴۰۵/۱۰/۰۳',total:3890000,items:1,status:OrderStatus.delivered,shipping:'پیک فروشگاه'),
