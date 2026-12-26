@@ -116,14 +116,14 @@ class _SettingsPageState extends State<SettingsPage> {
           const SizedBox(height: 11),
           SectionCard(
             title: 'درباره بیموکالا',
-            child: const Row(
+            child: Row(
               children: [
-                Icon(Icons.storefront_rounded, color: AppTheme.primary, size: 25),
-                SizedBox(width: 9),
+                const Icon(Icons.storefront_rounded, color: AppTheme.primary, size: 25),
+                const SizedBox(width: 9),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('بیموکالا | Bimokala', style: TextStyle(fontFamily: 'Dana', fontSize: 11, fontWeight: FontWeight.w800, color: AppTheme.ink)),
-                  SizedBox(height: 3),
-                  Text('پنل مدیریت فروشگاه • نسخه ${AppConfig.fullVersion}', style: TextStyle(fontFamily: 'Dana', fontSize: 8, color: AppTheme.muted)),
+                  const Text('بیموکالا | Bimokala', style: TextStyle(fontFamily: 'Dana', fontSize: 11, fontWeight: FontWeight.w800, color: AppTheme.ink)),
+                  const SizedBox(height: 3),
+                  Text('پنل مدیریت فروشگاه • نسخه ${AppConfig.fullVersion}', style: const TextStyle(fontFamily: 'Dana', fontSize: 8, color: AppTheme.muted)),
                 ])),
               ],
             ),
