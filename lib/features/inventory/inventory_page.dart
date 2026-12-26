@@ -109,7 +109,7 @@ Future<void> _adjust(BuildContext context, ShopProduct product) async {
           mainAxisSize: MainAxisSize.min,
           children: [
             DropdownButtonFormField<String>(
-              value: movementType,
+              initialValue: movementType,
               items: const ['ورود', 'خروج']
                   .map(
                     (item) => DropdownMenuItem<String>(
