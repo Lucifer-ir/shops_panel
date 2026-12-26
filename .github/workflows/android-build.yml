@@ -54,20 +54,20 @@ jobs:
               source = path.read_text()
               if path.suffix == ".kts":
                   updated, count = re.subn(
-                      r"(?m)^(\\s*compileSdk\\s*=\\s*).+$",
-                      r"\\g<1>36",
+                      r"(?m)^(\s*compileSdk\s*=\s*).+$",
+                      r"\g<1>36",
                       source,
                   )
               else:
                   updated, count = re.subn(
-                      r"(?m)^(\\s*compileSdkVersion\\s+).+$",
-                      r"\\g<1>36",
+                      r"(?m)^(\s*compileSdkVersion\s+).+$",
+                      r"\g<1>36",
                       source,
                   )
                   if count == 0:
                       updated, count = re.subn(
-                          r"(?m)^(\\s*compileSdk\\s*=\\s*).+$",
-                          r"\\g<1>36",
+                          r"(?m)^(\s*compileSdk\s*=\s*).+$",
+                          r"\g<1>36",
                           source,
                       )
               if count:
