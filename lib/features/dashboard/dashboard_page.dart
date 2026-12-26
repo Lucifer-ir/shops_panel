@@ -18,6 +18,13 @@ class DashboardPage extends StatelessWidget {
 
     final metrics = <Widget>[
       MetricCard(
+        title: 'فروش امروز',
+        value: '۱۲,۸۵۰,۰۰۰',
+        icon: Icons.account_balance_wallet_outlined,
+        color: AppTheme.green,
+        hint: '۱۲٪ افزایش',
+      ),
+      MetricCard(
         title: 'سفارش‌های جدید',
         value: persianDigits(state.pendingOrders),
         icon: Icons.shopping_bag_outlined,
@@ -58,75 +65,29 @@ class DashboardPage extends StatelessWidget {
             ),
           ),
         ),
-        SectionCard(
-          title: 'فروش امروز',
-          trailing: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-            decoration: BoxDecoration(
-              color: AppTheme.green.withValues(alpha: .10),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: const Text(
-              '۱۲٪ افزایش',
-              style: TextStyle(
-                fontFamily: 'Dana',
-                color: AppTheme.green,
-                fontSize: 10,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-          ),
-          child: Row(
-            children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: AppTheme.primary.withValues(alpha: .09),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                child: const Icon(
-                  Icons.account_balance_wallet_outlined,
-                  color: AppTheme.primary,
-                  size: 21,
-                ),
-              ),
-              const SizedBox(width: 12),
-              const Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '۱۲,۸۵۰,۰۰۰ تومان',
-                      style: TextStyle(
-                        fontFamily: 'Dana',
-                        fontSize: 19,
-                        fontWeight: FontWeight.w800,
-                        color: AppTheme.ink,
-                      ),
-                    ),
-                    SizedBox(height: 3),
-                    Text(
-                      'مجموع فروش ثبت‌شده امروز',
-                      style: TextStyle(
-                        fontFamily: 'Dana',
-                        fontSize: 10,
-                        color: AppTheme.muted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const Icon(
-                Icons.trending_up_rounded,
-                color: AppTheme.green,
-                size: 22,
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 10),
         LayoutBuilder(
+          builder: (context, constraints) {
+            const gap = 10.0;
+            final columns = constraints.maxWidth < 310 ? 1 : 2;
+            final cardWidth = columns == 1
+                ? constraints.maxWidth
+                : (constraints.maxWidth - gap) / 2;
+            return Wrap(
+              spacing: gap,
+              runSpacing: gap,
+              children: [
+                for (final metric in metrics)
+                  SizedBox(
+                    width: cardWidth,
+                    height: 104,
+                    child: metric,
+                  ),
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 12),
+
           builder: (context, constraints) {
             final columns = constraints.maxWidth < 390 ? 1 : 2;
             final gap = 10.0;
