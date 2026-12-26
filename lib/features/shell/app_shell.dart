@@ -131,26 +131,50 @@ class _AppShellState extends State<AppShell> {
         ),
         bottomNavigationBar: wide
             ? null
-            : ClipRect(
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
-                  child: NavigationBar(
-                    height: 66,
-                    backgroundColor: Colors.white.withValues(alpha: .78),
-                    indicatorColor: AppTheme.primary.withValues(alpha: .10),
-                    selectedIndex: selected < 5 ? selected : 0,
-                    onDestinationSelected: (index) =>
-                        setState(() => selected = index),
-                    destinations: List.generate(
-                      5,
-                      (index) => NavigationDestination(
-                        icon: Icon(icons[index], size: 21),
-                        selectedIcon: Icon(
-                          icons[index],
-                          size: 21,
-                          color: AppTheme.primary,
+            : SafeArea(
+                top: false,
+                minimum: const EdgeInsets.fromLTRB(14, 0, 14, 10),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(24),
+                  child: BackdropFilter(
+                    filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.white.withValues(alpha: .72),
+                        borderRadius: BorderRadius.circular(24),
+                        border: Border.all(
+                          color: Colors.white.withValues(alpha: .92),
                         ),
-                        label: labels[index],
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppTheme.ink.withValues(alpha: .08),
+                            blurRadius: 22,
+                            offset: const Offset(0, 7),
+                          ),
+                        ],
+                      ),
+                      child: NavigationBar(
+                        height: 68,
+                        backgroundColor: Colors.transparent,
+                        elevation: 0,
+                        shadowColor: Colors.transparent,
+                        surfaceTintColor: Colors.transparent,
+                        indicatorColor: AppTheme.primary.withValues(alpha: .12),
+                        selectedIndex: selected < 5 ? selected : 0,
+                        onDestinationSelected: (index) =>
+                            setState(() => selected = index),
+                        destinations: List.generate(
+                          5,
+                          (index) => NavigationDestination(
+                            icon: Icon(icons[index], size: 21),
+                            selectedIcon: Icon(
+                              icons[index],
+                              size: 21,
+                              color: AppTheme.primary,
+                            ),
+                            label: labels[index],
+                          ),
+                        ),
                       ),
                     ),
                   ),
