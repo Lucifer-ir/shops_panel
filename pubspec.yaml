@@ -25,7 +25,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   fonts:
-    - family: Dana
+    - family: ShopsDana
       fonts:
         - asset: assets/11zon_dana-thin.ttf
           weight: 100
@@ -69,7 +69,7 @@ flutter:
         - asset: assets/11zon_dana-extrabolditalic.ttf
           weight: 800
           style: italic
-    - family: DanaUltraBold
+    - family: ShopsDanaUltraBold
       fonts:
         - asset: assets/11zon_dana-ultrabold.ttf
           weight: 900
