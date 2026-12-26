@@ -22,10 +22,10 @@ class AppTheme {
         primary: primary,
         surface: Colors.white,
       ),
-      fontFamily: 'Dana',
-      fontFamilyFallback: const ['Dana'],
-      textTheme: Typography.material2021().black.apply(fontFamily: 'Dana'),
-      primaryTextTheme: Typography.material2021().white.apply(fontFamily: 'Dana'),
+      fontFamily: 'ShopsDana',
+      fontFamilyFallback: const ['ShopsDana'],
+      textTheme: Typography.material2021().black.apply(fontFamily: 'ShopsDana'),
+      primaryTextTheme: Typography.material2021().white.apply(fontFamily: 'ShopsDana'),
     );
 
     return base.copyWith(
@@ -45,7 +45,7 @@ class AppTheme {
         indicatorColor: primary.withValues(alpha: .10),
         labelTextStyle: WidgetStateProperty.resolveWith(
           (states) => TextStyle(
-            fontFamily: 'Dana',
+            fontFamily: 'ShopsDana',
             fontSize: 10,
             fontWeight: states.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500,
             color: states.contains(WidgetState.selected) ? primary : muted,
