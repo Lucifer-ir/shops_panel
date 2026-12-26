@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -129,23 +131,28 @@ class _AppShellState extends State<AppShell> {
         ),
         bottomNavigationBar: wide
             ? null
-            : NavigationBar(
-                height: 66,
-                backgroundColor: Colors.white,
-                indicatorColor: AppTheme.primary.withValues(alpha: .10),
-                selectedIndex: selected < 5 ? selected : 0,
-                onDestinationSelected: (index) =>
-                    setState(() => selected = index),
-                destinations: List.generate(
-                  5,
-                  (index) => NavigationDestination(
-                    icon: Icon(icons[index], size: 21),
-                    selectedIcon: Icon(
-                      icons[index],
-                      size: 21,
-                      color: AppTheme.primary,
+            : ClipRect(
+                child: BackdropFilter(
+                  filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+                  child: NavigationBar(
+                    height: 66,
+                    backgroundColor: Colors.white.withValues(alpha: .78),
+                    indicatorColor: AppTheme.primary.withValues(alpha: .10),
+                    selectedIndex: selected < 5 ? selected : 0,
+                    onDestinationSelected: (index) =>
+                        setState(() => selected = index),
+                    destinations: List.generate(
+                      5,
+                      (index) => NavigationDestination(
+                        icon: Icon(icons[index], size: 21),
+                        selectedIcon: Icon(
+                          icons[index],
+                          size: 21,
+                          color: AppTheme.primary,
+                        ),
+                        label: labels[index],
+                      ),
                     ),
-                    label: labels[index],
                   ),
                 ),
               ),
