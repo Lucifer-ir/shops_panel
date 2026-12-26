@@ -53,10 +53,10 @@ jobs:
 
           source = gradle_file.read_text()
           if gradle_file.suffix == ".kts":
-              pattern = r"(?m)^(\\s*compileSdk\\s*=\\s*).+$"
-              updated, count = re.subn(pattern, r"\\g<1>36", source)
+              pattern = r"(?m)^(\s*compileSdk\s*=\s*).+$"
+              updated, count = re.subn(pattern, r"\g<1>36", source)
           else:
-              pattern = r"(?m)^(\\s*compileSdk(?:Version)?\\s+).+$"
+              pattern = r"(?m)^(\s*compileSdk(?:Version)?\s+).+$"
               updated, count = re.subn(pattern, r"\\g<1>36", source)
 
           if count != 1:
@@ -66,7 +66,7 @@ jobs:
 
           gradle_file.write_text(updated)
           print(f"Configured compileSdk 36 in {gradle_file}")
-          print("\\n".join(line for line in updated.splitlines() if "compileSdk" in line))
+          print("\n".join(line for line in updated.splitlines() if "compileSdk" in line))
           PY
 
       - name: Install Android SDK platform
