@@ -88,6 +88,11 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" "platforms;android-36" "build-tools;36.0.0"
 
+      - name: Convert Dana WOFF2 files to real TTF fonts
+        run: |
+          python3 -m pip install --user fonttools brotli
+          python3 tools/prepare_fonts.py
+
       - name: Resolve packages
         run: flutter pub get
 
