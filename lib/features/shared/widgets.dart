@@ -165,7 +165,22 @@ class PageBody extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 124),
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1450),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: .96, end: 1),
+            duration: const Duration(milliseconds: 320),
+            curve: Curves.easeOutCubic,
+            builder: (context, value, child) => Opacity(
+              opacity: value,
+              child: Transform.translate(
+                offset: Offset(0, 8 * (1 - value)),
+                child: child,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
         ),
       );
 }
