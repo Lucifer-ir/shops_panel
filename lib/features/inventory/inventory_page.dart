@@ -57,7 +57,7 @@ class InventoryPage extends StatelessWidget {
                   children: [
                     Text(
                       '${product.stock} عدد',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: const TextStyle(fontFamily: 'Dana', fontWeight: FontWeight.bold),
                     ),
                     IconButton(
                       onPressed: () => _adjust(context, product),
