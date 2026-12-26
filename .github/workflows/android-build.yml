@@ -285,19 +285,64 @@ jobs:
           Compress-Archive -Path "$package/*" -DestinationPath "$package.zip" -Force
           "PACKAGE=$package.zip" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
-      - name: Upload Windows workflow artifact
+      - name: Create Windows installer EXE
+        shell: pwsh
+        run: |
+          choco install innosetup --no-progress -y
+          $source = "build/windows/x64/runner/Release"
+          $exe = Get-ChildItem $source -Filter "*.exe" | Select-Object -First 1
+          if (-not $exe) { throw "Windows app executable was not found" }
+          $version = (Select-String -Path pubspec.yaml -Pattern '^version:\s*(\d+\.\d+\.\d+)').Matches.Groups[1].Value
+          $build = "${{ github.run_number }}"
+          $installerName = "Bimokala-Setup-v$version-$build.exe"
+          $iss = @'
+          [Setup]
+          AppId={{8F9D8F25-6E2D-4D0A-9B72-3D4B0B1A2026}
+          AppName=Bimokala
+          AppVersion=__VERSION__
+          AppPublisher=Bimokala
+          DefaultDirName={autopf}\Bimokala
+          DefaultGroupName=Bimokala
+          OutputDir=.
+          OutputBaseFilename=__OUTPUT__
+          SetupIconFile=
+          Compression=lzma2
+          SolidCompression=yes
+          WizardStyle=modern
+          ArchitecturesInstallIn64BitMode=x64
+          UninstallDisplayIcon={app}\__EXE__
+          [Tasks]
+          Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription: "Additional shortcuts:"
+          [Files]
+          Source: "__SOURCE__\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+          [Icons]
+          Name: "{autoprograms}\Bimokala"; Filename: "{app}\__EXE__"
+          Name: "{autodesktop}\Bimokala"; Filename: "{app}\__EXE__"; Tasks: desktopicon
+          [Run]
+          Filename: "{app}\__EXE__"; Description: "Launch Bimokala"; Flags: postinstall nowait skipifsilent
+          '@
+          $iss = $iss.Replace("__VERSION__", $version).Replace("__OUTPUT__", [IO.Path]::GetFileNameWithoutExtension($installerName)).Replace("__EXE__", $exe.Name).Replace("__SOURCE__", (Resolve-Path $source).Path)
+          Set-Content -Path "bimokala-installer.iss" -Value $iss -Encoding UTF8
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "bimokala-installer.iss"
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed" }
+          if (-not (Test-Path $installerName)) { throw "Installer EXE was not generated" }
+          "INSTALLER=$installerName" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Upload Windows workflow artifacts
         uses: actions/upload-artifact@v4
         with:
           name: bimokala-desktop-windows-${{ github.run_number }}
-          path: ${{ env.PACKAGE }}
+          path: |
+            ${{ env.PACKAGE }}
+            ${{ env.INSTALLER }}
           if-no-files-found: error
           retention-days: 30
 
-      - name: Attach Windows package to GitHub Release
+      - name: Attach Windows packages to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: pwsh
         run: |
           $version = (Select-String -Path pubspec.yaml -Pattern '^version:\s*(\d+\.\d+\.\d+)').Matches.Groups[1].Value
           $tag = "v$version+${{ github.run_number }}"
-          gh release upload $tag "${{ env.PACKAGE }}" --clobber
+          gh release upload $tag "${{ env.PACKAGE }}" "${{ env.INSTALLER }}" --clobber
