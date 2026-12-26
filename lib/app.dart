@@ -10,7 +10,7 @@ class ShopsPanelApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = AppTheme.light;
     return MaterialApp(
-      title: 'پنل مدیریت فروشگاه',
+      title: 'بیموکالا | Bimokala',
       debugShowCheckedModeBanner: false,
       theme: theme,
       builder: (context, child) => Theme(
