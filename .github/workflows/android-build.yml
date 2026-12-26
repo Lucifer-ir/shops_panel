@@ -170,6 +170,30 @@ jobs:
             git push origin HEAD:main
           fi
 
+      - name: Verify bundled Dana font
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          manifests = list(Path("build").rglob("FontManifest.json"))
+          if not manifests:
+              raise SystemExit("Flutter FontManifest.json was not generated")
+
+          manifest = json.loads(manifests[-1].read_text())
+          dana = next((font for font in manifest if font.get("family") == "Dana"), None)
+          if dana is None:
+              raise SystemExit("Dana family is missing from the built FontManifest.json")
+
+          assets = [item["asset"] for item in dana.get("fonts", [])]
+          regular = [asset for asset in assets if "dana-regular.ttf" in asset]
+          if not regular:
+              raise SystemExit("Dana regular font asset is missing from the build manifest")
+
+          print(f"Dana font registered successfully: {regular[0]}")
+          PY
+
       - name: Analyze Dart code
         run: flutter analyze
 
