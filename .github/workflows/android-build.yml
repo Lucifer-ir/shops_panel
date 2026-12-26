@@ -33,6 +33,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Generate Android platform files
+        run: flutter create --platforms=android --org ir.websera .
+
       - name: Resolve packages
         run: flutter pub get
 
